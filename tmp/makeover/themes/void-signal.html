@@ -1,0 +1,1725 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  RADFI LAUNCHPAD — VOID SIGNAL THEME PREVIEW                                ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Theme: Void Signal                                                          ║
+║  DNA: H4-L6-G5-D3-C4-N3                                                      ║
+║  Motion Level: N3 (Responsive scroll reveals)                                ║
+║                                                                              ║
+║  References: Linear.app precision, Bloomberg Terminal density, Vercel bold   ║
+║                                                                              ║
+║  Palette:                                                                    ║
+║    Background: #0a0a0c (void black)                                          ║
+║    Surface: #131318 (elevated panels)                                        ║
+║    Border: rgba(139, 92, 246, 0.15) (violet glow)                            ║
+║    Text Primary: #FAFAFA                                                     ║
+║    Text Secondary: #71717A                                                   ║
+║    Accent: #8B5CF6 (electric violet)                                         ║
+║    Success: #22C55E                                                          ║
+║                                                                              ║
+║  Features:                                                                   ║
+║    • Floating minimal header (H4)                                            ║
+║    • Dashboard-style panels (L6)                                             ║
+║    • Table/row data presentation (G5)                                        ║
+║    • Stacked vertical detail layout (D3)                                     ║
+║    • Text row cards (C4)                                                     ║
+║    • Scroll reveal animations (N3)                                           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadFi Launchpad — Void Signal Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       CSS RESET & BASE
+       ═══════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Void Signal Palette */
+      --bg: #0a0a0c;
+      --surface: #131318;
+      --surface-elevated: #1a1a21;
+      --border: rgba(139, 92, 246, 0.15);
+      --border-subtle: rgba(139, 92, 246, 0.08);
+      --text-primary: #FAFAFA;
+      --text-secondary: #71717A;
+      --text-muted: #52525B;
+      --accent: #8B5CF6;
+      --accent-dim: rgba(139, 92, 246, 0.15);
+      --accent-glow: rgba(139, 92, 246, 0.25);
+      --success: #22C55E;
+      --success-dim: rgba(34, 197, 94, 0.15);
+      --warning: #F59E0B;
+      --error: #EF4444;
+
+      /* Spacing Scale (base-8) */
+      --space-4: 4px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --space-48: 48px;
+      --space-64: 64px;
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+      /* Transitions */
+      --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --duration-slow: 400ms;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TYPOGRAPHY
+       ═══════════════════════════════════════════════════════════════════════ */
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: 48px; }
+    h2 { font-size: 32px; }
+    h3 { font-size: 24px; }
+    h4 { font-size: 18px; }
+
+    .label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LAYOUT COMPONENTS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .section {
+      padding: var(--space-64) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-32);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      margin-bottom: var(--space-8);
+    }
+
+    .section-title::before {
+      content: '';
+      width: 3px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FLOATING HEADER (H4)
+       ═══════════════════════════════════════════════════════════════════════ */
+    .header {
+      position: fixed;
+      top: var(--space-16);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: var(--space-32);
+      padding: var(--space-12) var(--space-24);
+      background: rgba(19, 19, 24, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent) 0%, #A78BFA 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--text-primary);
+    }
+
+    .nav {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .nav-link {
+      padding: var(--space-8) var(--space-16);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: var(--accent-dim);
+    }
+
+    .nav-link.active {
+      color: var(--text-primary);
+      background: var(--accent-dim);
+    }
+
+    .header-cta {
+      padding: var(--space-8) var(--space-16);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .header-cta:hover {
+      background: #9D6FFF;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       PANELS & CARDS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-24);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-24);
+      padding-bottom: var(--space-16);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-24);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 32px var(--accent-dim);
+    }
+
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card-row:first-child {
+      padding-top: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FORM ELEMENTS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .form-group {
+      margin-bottom: var(--space-24);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-12) var(--space-16);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--text-primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input.mono {
+      font-family: var(--font-mono);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: var(--space-8);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-24);
+    }
+
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2371717A' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-16);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: var(--space-16);
+    }
+
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .toggle-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: var(--space-4);
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: var(--text-secondary);
+      border-radius: 50%;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .toggle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle.active::after {
+      left: 23px;
+      background: var(--text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTONS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      padding: var(--space-12) var(--space-24);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .btn-primary {
+      color: var(--text-primary);
+      background: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #9D6FFF;
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      color: var(--text-primary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      background: var(--accent-dim);
+    }
+
+    .btn-success {
+      color: var(--bg);
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #2DD468;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.3);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TABLES (G5)
+       ═══════════════════════════════════════════════════════════════════════ */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th {
+      text-align: left;
+      padding: var(--space-12) var(--space-16);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table td {
+      padding: var(--space-16);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .table tr:hover td {
+      background: var(--surface-elevated);
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BADGES & TAGS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-8);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-radius: 4px;
+    }
+
+    .badge-accent {
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .badge-success {
+      color: var(--success);
+      background: var(--success-dim);
+    }
+
+    .badge-warning {
+      color: var(--warning);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .badge-muted {
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       STATS & METRICS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-16);
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-24);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-8);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .stat-change {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: var(--space-8);
+    }
+
+    .stat-change.positive {
+      color: var(--success);
+    }
+
+    .stat-change.negative {
+      color: var(--error);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SCROLL REVEAL ANIMATIONS (N3)
+       ═══════════════════════════════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      animation: fadeUp var(--duration-slow) var(--ease-out) forwards;
+    }
+
+    .reveal-delay-1 { animation-delay: 100ms; }
+    .reveal-delay-2 { animation-delay: 200ms; }
+    .reveal-delay-3 { animation-delay: 300ms; }
+    .reveal-delay-4 { animation-delay: 400ms; }
+
+    /* Scroll-driven reveals */
+    @supports (animation-timeline: scroll()) {
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fadeUp linear forwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+
+    /* Fallback for browsers without scroll-timeline */
+    @supports not (animation-timeline: scroll()) {
+      .scroll-reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       ACCESSIBILITY
+       ═══════════════════════════════════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Focus states */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    /* Landing Page Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-64) var(--space-24);
+      background:
+        radial-gradient(ellipse at 50% 0%, var(--accent-dim) 0%, transparent 50%),
+        var(--bg);
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      padding: var(--space-8) var(--space-16);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: var(--space-32);
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      line-height: 1.1;
+      margin-bottom: var(--space-24);
+      background: linear-gradient(180deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-48);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-16);
+      justify-content: center;
+    }
+
+    /* File Upload Area */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: var(--space-48);
+      text-align: center;
+      transition: all var(--duration-fast) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--space-16);
+      color: var(--text-muted);
+    }
+
+    .upload-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .upload-text strong {
+      color: var(--accent);
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      height: 4px;
+      background: var(--surface-elevated);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width var(--duration-normal) var(--ease-out);
+    }
+
+    /* Slider */
+    .slider {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-elevated);
+      border-radius: 2px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Token Display */
+    .token-display {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .token-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent) 0%, #A78BFA 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .token-info {
+      flex: 1;
+    }
+
+    .token-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .token-symbol {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: var(--space-32);
+    }
+
+    .tab {
+      flex: 1;
+      padding: var(--space-12) var(--space-16);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+      background: var(--surface-elevated);
+    }
+
+    .tab.active {
+      color: var(--text-primary);
+      background: var(--surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Color Swatches */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: var(--space-16);
+      padding: var(--space-24);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .swatch {
+      text-align: center;
+    }
+
+    .swatch-color {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      margin-bottom: var(--space-8);
+      border: 1px solid var(--border);
+    }
+
+    .swatch-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Page Divider */
+    .page-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-24);
+      padding: var(--space-48) 0;
+    }
+
+    .page-divider::before,
+    .page-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--border) 50%, transparent 100%);
+    }
+
+    .page-divider-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        width: calc(100% - var(--space-32));
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: var(--space-8);
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .swatches {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FLOATING HEADER (H4)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <header class="header">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      RadFi
+    </a>
+    <nav class="nav">
+      <a href="#landing" class="nav-link active">Home</a>
+      <a href="#launch" class="nav-link">Launch</a>
+      <a href="#airdrop" class="nav-link">Airdrop</a>
+      <a href="#flywheel" class="nav-link">Flywheel</a>
+      <a href="#tokens" class="nav-link">Tokens</a>
+    </nav>
+    <button class="header-cta">Connect Wallet</button>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       COLOR PALETTE SWATCHES
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section style="padding-top: 100px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title">
+          <h3>Void Signal Palette</h3>
+        </div>
+        <p style="color: var(--text-secondary);">Dark fintech theme with electric violet accents</p>
+      </div>
+      <div class="swatches reveal reveal-delay-1">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0a0a0c;"></div>
+          <div class="swatch-name">Background</div>
+          <div class="swatch-hex">#0A0A0C</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #131318;"></div>
+          <div class="swatch-name">Surface</div>
+          <div class="swatch-hex">#131318</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: rgba(139, 92, 246, 0.15); border-color: #8B5CF6;"></div>
+          <div class="swatch-name">Border</div>
+          <div class="swatch-hex">rgba(139,92,246,0.15)</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #FAFAFA;"></div>
+          <div class="swatch-name">Text Primary</div>
+          <div class="swatch-hex">#FAFAFA</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #71717A;"></div>
+          <div class="swatch-name">Text Secondary</div>
+          <div class="swatch-hex">#71717A</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #8B5CF6;"></div>
+          <div class="swatch-name">Accent</div>
+          <div class="swatch-hex">#8B5CF6</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #22C55E;"></div>
+          <div class="swatch-name">Success</div>
+          <div class="swatch-hex">#22C55E</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LANDING PAGE — WALLET CONNECTION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="landing" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Bitcoin Runes Token Launchpad
+      </div>
+      <h1 class="reveal reveal-delay-1">Launch Your Rune<br>Into the Void</h1>
+      <p class="hero-subtitle reveal reveal-delay-2">
+        Create, distribute, and manage Bitcoin runes tokens with precision.
+        Built for the next generation of decentralized finance.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <button class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+          Connect Wallet
+        </button>
+        <button class="btn btn-secondary">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="page-divider">
+      <span class="page-divider-label">Launch Tab</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LAUNCH TAB — TOKEN CREATION FORM
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="launch" class="section">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-title">
+          <h3>Create Your Rune</h3>
+        </div>
+        <p style="color: var(--text-secondary);">Configure your token parameters and launch on the Bitcoin network</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-32);">
+        <div class="panel scroll-reveal">
+          <div class="panel-header">
+            <h4>Token Configuration</h4>
+            <span class="badge badge-accent">Draft</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Rune Name</label>
+              <input type="text" class="form-input mono" placeholder="RADFI•GENESIS•TOKEN" value="RADFI•GENESIS•TOKEN">
+              <p class="form-hint">Use bullet points (•) to separate words. 13–28 characters.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Symbol</label>
+              <input type="text" class="form-input mono" placeholder="RGT" value="RGT">
+              <p class="form-hint">3–5 character ticker symbol</p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Total Supply</label>
+              <input type="text" class="form-input mono" placeholder="21,000,000" value="21,000,000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Divisibility</label>
+              <select class="form-input">
+                <option value="0">0 — Whole units only</option>
+                <option value="2">2 — 0.01 precision</option>
+                <option value="8" selected>8 — 0.00000001 precision</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Pre-mine Amount</label>
+            <input type="text" class="form-input mono" placeholder="0" value="2,100,000">
+            <p class="form-hint">Tokens allocated to your wallet at launch (10% of supply)</p>
+          </div>
+
+          <div style="margin-top: var(--space-32);">
+            <label class="form-label" style="margin-bottom: var(--space-16);">Launch Options</label>
+
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Turbo Mode</div>
+                <div class="toggle-desc">Enable faster minting with optimized transaction batching</div>
+              </div>
+              <div class="toggle active"></div>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Enable Flywheel</div>
+                <div class="toggle-desc">Activate automatic buyback and burn mechanism</div>
+              </div>
+              <div class="toggle active"></div>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Transferable</div>
+                <div class="toggle-desc">Allow token transfers between wallets</div>
+              </div>
+              <div class="toggle active"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-32); display: flex; gap: var(--space-16);">
+            <button class="btn btn-primary" style="flex: 1;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              Launch Rune
+            </button>
+            <button class="btn btn-secondary">Save Draft</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel scroll-reveal" style="margin-bottom: var(--space-24);">
+            <h4 style="margin-bottom: var(--space-24);">Preview</h4>
+            <div class="token-display" style="margin-bottom: var(--space-24);">
+              <div class="token-icon">RGT</div>
+              <div class="token-info">
+                <div class="token-name">RADFI•GENESIS•TOKEN</div>
+                <div class="token-symbol">RGT</div>
+              </div>
+            </div>
+            <div class="card-row">
+              <span class="label">Total Supply</span>
+              <span class="mono">21,000,000</span>
+            </div>
+            <div class="card-row">
+              <span class="label">Pre-mine</span>
+              <span class="mono">2,100,000 (10%)</span>
+            </div>
+            <div class="card-row">
+              <span class="label">Divisibility</span>
+              <span class="mono">8</span>
+            </div>
+            <div class="card-row">
+              <span class="label">Turbo Mode</span>
+              <span class="badge badge-success">Enabled</span>
+            </div>
+          </div>
+
+          <div class="panel scroll-reveal">
+            <h4 style="margin-bottom: var(--space-24);">Estimated Costs</h4>
+            <div class="card-row">
+              <span class="label">Network Fee</span>
+              <span class="mono">~0.00025 BTC</span>
+            </div>
+            <div class="card-row">
+              <span class="label">Inscription</span>
+              <span class="mono">~0.00012 BTC</span>
+            </div>
+            <div class="card-row">
+              <span class="label">Service Fee</span>
+              <span class="mono">~0.00003 BTC</span>
+            </div>
+            <div class="card-row" style="border-top: 1px solid var(--border); padding-top: var(--space-16);">
+              <span style="font-weight: 600;">Total</span>
+              <span class="mono" style="color: var(--accent); font-weight: 600;">~0.00040 BTC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="page-divider">
+      <span class="page-divider-label">Airdrop Tab</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       AIRDROP TAB — BATCH DISTRIBUTION TOOL
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="airdrop" class="section">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-title">
+          <h3>Airdrop Distribution</h3>
+        </div>
+        <p style="color: var(--text-secondary);">Batch distribute tokens to multiple recipients via CSV upload</p>
+      </div>
+
+      <div class="tabs scroll-reveal">
+        <button class="tab active">Upload CSV</button>
+        <button class="tab">Manual Entry</button>
+        <button class="tab">Snapshot</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32);">
+        <div class="panel scroll-reveal">
+          <h4 style="margin-bottom: var(--space-24);">Upload Recipients</h4>
+
+          <div class="form-group">
+            <label class="form-label">Select Token</label>
+            <select class="form-input">
+              <option>RADFI•GENESIS•TOKEN (RGT)</option>
+              <option>BITCOIN•RUNE•ALPHA (BRA)</option>
+            </select>
+          </div>
+
+          <div class="upload-zone">
+            <div class="upload-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="upload-text">
+              <strong>Click to upload</strong> or drag and drop<br>
+              CSV file with address,amount columns
+            </p>
+          </div>
+
+          <div style="margin-top: var(--space-24);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-8);">
+              <span class="label">Processing</span>
+              <span class="mono" style="font-size: 12px; color: var(--text-secondary);">1,247 / 2,500 addresses</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-32); display: flex; gap: var(--space-16);">
+            <button class="btn btn-primary" style="flex: 1;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+              Execute Airdrop
+            </button>
+            <button class="btn btn-secondary">Validate</button>
+          </div>
+        </div>
+
+        <div class="panel scroll-reveal">
+          <div class="panel-header">
+            <h4>Recipients Preview</h4>
+            <span class="badge badge-muted">2,500 addresses</span>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Address</th>
+                <th style="text-align: right;">Amount</th>
+                <th style="text-align: right;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mono">bc1q...x7m2</span></td>
+                <td style="text-align: right;"><span class="mono">1,000</span></td>
+                <td style="text-align: right;"><span class="badge badge-success">Sent</span></td>
+              </tr>
+              <tr>
+                <td><span class="mono">bc1q...k9p4</span></td>
+                <td style="text-align: right;"><span class="mono">500</span></td>
+                <td style="text-align: right;"><span class="badge badge-success">Sent</span></td>
+              </tr>
+              <tr>
+                <td><span class="mono">bc1q...m3n8</span></td>
+                <td style="text-align: right;"><span class="mono">2,500</span></td>
+                <td style="text-align: right;"><span class="badge badge-warning">Pending</span></td>
+              </tr>
+              <tr>
+                <td><span class="mono">bc1q...j5r2</span></td>
+                <td style="text-align: right;"><span class="mono">750</span></td>
+                <td style="text-align: right;"><span class="badge badge-muted">Queued</span></td>
+              </tr>
+              <tr>
+                <td><span class="mono">bc1q...h8w6</span></td>
+                <td style="text-align: right;"><span class="mono">1,250</span></td>
+                <td style="text-align: right;"><span class="badge badge-muted">Queued</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: var(--space-24); padding-top: var(--space-16); border-top: 1px solid var(--border-subtle);">
+            <div class="card-row">
+              <span class="label">Total Distribution</span>
+              <span class="mono" style="font-weight: 600;">500,000 RGT</span>
+            </div>
+            <div class="card-row">
+              <span class="label">Est. Network Fees</span>
+              <span class="mono">~0.0125 BTC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="page-divider">
+      <span class="page-divider-label">Flywheel Tab</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FLYWHEEL TAB — CONFIGURATION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="flywheel" class="section">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-title">
+          <h3>Flywheel Configuration</h3>
+        </div>
+        <p style="color: var(--text-secondary);">Configure automated buyback and burn mechanisms for your token</p>
+      </div>
+
+      <div class="stats-grid scroll-reveal" style="margin-bottom: var(--space-32);">
+        <div class="stat-card">
+          <div class="stat-label">Total Burned</div>
+          <div class="stat-value">847K</div>
+          <div class="stat-change positive">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 15l-6-6-6 6"/>
+            </svg>
+            +12.5% this week
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Buyback Volume</div>
+          <div class="stat-value">0.42 BTC</div>
+          <div class="stat-change positive">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 15l-6-6-6 6"/>
+            </svg>
+            +8.2% this week
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Circulating Supply</div>
+          <div class="stat-value">18.2M</div>
+          <div class="stat-change negative">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+            -4.5% deflation
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Flywheel Status</div>
+          <div class="stat-value" style="color: var(--success);">Active</div>
+          <div class="stat-change" style="color: var(--text-muted);">
+            Running for 14 days
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32);">
+        <div class="panel scroll-reveal">
+          <div class="panel-header">
+            <h4>Buyback Settings</h4>
+            <span class="badge badge-success">Active</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Buyback Trigger</label>
+            <select class="form-input">
+              <option>Every 100 transactions</option>
+              <option selected>Every 6 hours</option>
+              <option>Price drop of 5%</option>
+              <option>Manual only</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Buyback Amount</label>
+            <div style="display: flex; align-items: center; gap: var(--space-16);">
+              <input type="range" class="slider" min="1" max="10" value="5" style="flex: 1;">
+              <span class="mono" style="min-width: 80px; text-align: right;">5% of fees</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Maximum Per Cycle</label>
+            <input type="text" class="form-input mono" value="0.01 BTC">
+          </div>
+
+          <div class="toggle-row" style="margin-top: var(--space-24);">
+            <div>
+              <div class="toggle-label">Auto-execute</div>
+              <div class="toggle-desc">Automatically execute buybacks when triggered</div>
+            </div>
+            <div class="toggle active"></div>
+          </div>
+        </div>
+
+        <div class="panel scroll-reveal">
+          <div class="panel-header">
+            <h4>Burn Settings</h4>
+            <span class="badge badge-accent">Deflationary</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Burn Rate</label>
+            <div style="display: flex; align-items: center; gap: var(--space-16);">
+              <input type="range" class="slider" min="0" max="100" value="100" style="flex: 1;">
+              <span class="mono" style="min-width: 120px; text-align: right;">100% of buyback</span>
+            </div>
+            <p class="form-hint">Percentage of bought tokens to burn (remainder goes to treasury)</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Supply</label>
+            <input type="text" class="form-input mono" value="10,000,000">
+            <p class="form-hint">Burning will pause when supply reaches this target</p>
+          </div>
+
+          <div class="toggle-row" style="margin-top: var(--space-24);">
+            <div>
+              <div class="toggle-label">Burn Proof</div>
+              <div class="toggle-desc">Publish on-chain proof for each burn event</div>
+            </div>
+            <div class="toggle active"></div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: var(--space-24);">
+            Save Configuration
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="page-divider">
+      <span class="page-divider-label">Tokens Tab</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       TOKENS TAB — VIEW LAUNCHED TOKENS
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="tokens" class="section">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-title">
+          <h3>Your Tokens</h3>
+        </div>
+        <p style="color: var(--text-secondary);">Manage and monitor your launched runes tokens</p>
+      </div>
+
+      <div class="panel scroll-reveal">
+        <div class="panel-header">
+          <div style="display: flex; align-items: center; gap: var(--space-16);">
+            <h4>Launched Tokens</h4>
+            <span class="badge badge-muted">3 tokens</span>
+          </div>
+          <button class="btn btn-primary" style="padding: var(--space-8) var(--space-16);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            New Token
+          </button>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Supply</th>
+              <th>Holders</th>
+              <th>Flywheel</th>
+              <th>Burned</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="token-display">
+                  <div class="token-icon" style="width: 32px; height: 32px; font-size: 11px;">RGT</div>
+                  <div class="token-info">
+                    <div class="token-name" style="font-size: 14px;">RADFI•GENESIS•TOKEN</div>
+                    <div class="token-symbol" style="font-size: 12px;">RGT</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="mono">21,000,000</span></td>
+              <td><span class="mono">2,847</span></td>
+              <td><span class="badge badge-success">Active</span></td>
+              <td><span class="mono">847,231 (4.0%)</span></td>
+              <td style="text-align: right;">
+                <button class="btn btn-ghost" style="padding: var(--space-8);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                    <circle cx="5" cy="12" r="1"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="token-display">
+                  <div class="token-icon" style="width: 32px; height: 32px; font-size: 11px; background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);">BRA</div>
+                  <div class="token-info">
+                    <div class="token-name" style="font-size: 14px;">BITCOIN•RUNE•ALPHA</div>
+                    <div class="token-symbol" style="font-size: 12px;">BRA</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="mono">100,000,000</span></td>
+              <td><span class="mono">12,458</span></td>
+              <td><span class="badge badge-muted">Disabled</span></td>
+              <td><span class="mono">0 (0%)</span></td>
+              <td style="text-align: right;">
+                <button class="btn btn-ghost" style="padding: var(--space-8);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                    <circle cx="5" cy="12" r="1"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="token-display">
+                  <div class="token-icon" style="width: 32px; height: 32px; font-size: 11px; background: linear-gradient(135deg, #22C55E 0%, #4ADE80 100%);">VDX</div>
+                  <div class="token-info">
+                    <div class="token-name" style="font-size: 14px;">VOID•DEX•TOKEN</div>
+                    <div class="token-symbol" style="font-size: 12px;">VDX</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="mono">1,000,000</span></td>
+              <td><span class="mono">384</span></td>
+              <td><span class="badge badge-warning">Paused</span></td>
+              <td><span class="mono">52,100 (5.2%)</span></td>
+              <td style="text-align: right;">
+                <button class="btn btn-ghost" style="padding: var(--space-8);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                    <circle cx="5" cy="12" r="1"/>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: var(--space-32); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-24);">
+        <div class="card scroll-reveal">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-16);">
+            <span class="label">Quick Stats</span>
+            <span class="badge badge-accent">All Tokens</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Total Supply</span>
+            <span class="mono">122M</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Total Holders</span>
+            <span class="mono">15,689</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Total Burned</span>
+            <span class="mono" style="color: var(--success);">899,331</span>
+          </div>
+        </div>
+
+        <div class="card scroll-reveal">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-16);">
+            <span class="label">Recent Activity</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Last Airdrop</span>
+            <span class="mono">2h ago</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Last Burn</span>
+            <span class="mono">45m ago</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Last Buyback</span>
+            <span class="mono">3h ago</span>
+          </div>
+        </div>
+
+        <div class="card scroll-reveal">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-16);">
+            <span class="label">Network Stats</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">BTC Spent</span>
+            <span class="mono">1.247 BTC</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Transactions</span>
+            <span class="mono">8,421</span>
+          </div>
+          <div class="card-row">
+            <span style="color: var(--text-secondary);">Avg Fee</span>
+            <span class="mono">12 sat/vB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer style="padding: var(--space-48) 0; border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: var(--space-8);">
+          <div class="logo-icon" style="width: 24px; height: 24px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 12px; height: 12px;">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <span style="font-weight: 600; font-size: 14px;">RadFi Launchpad</span>
+        </div>
+        <div style="display: flex; gap: var(--space-24);">
+          <a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 13px;">Documentation</a>
+          <a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 13px;">GitHub</a>
+          <a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 13px;">Twitter</a>
+        </div>
+        <div style="color: var(--text-muted); font-size: 12px;">
+          Built on Bitcoin — 2024
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle switches
+    document.querySelectorAll('.toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('active');
+      });
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        tab.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+
+    // Nav link active state
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

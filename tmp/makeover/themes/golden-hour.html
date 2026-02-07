@@ -1,0 +1,1859 @@
+<!--
+═══════════════════════════════════════════════════════════════════════════════
+  RADFI LAUNCHPAD — GOLDEN HOUR THEME PREVIEW
+═══════════════════════════════════════════════════════════════════════════════
+
+  Theme: Golden Hour
+  DNA: H5-L5-G9-D4-C2-N4
+
+  References:
+  - Hermès luxury warmth
+  - Roger Deakins cinematography
+  - Private Aviation quiet luxury
+
+  Palette:
+  - Background: #F5EDE0 (warm cream)
+  - Surface: #FFFEF8 (soft white)
+  - Border: #D4C4A8 (aged linen)
+  - Text Primary: #1B1510 (deep brown-black)
+  - Text Secondary: #6B5D4D (warm taupe)
+  - Accent: #B8860B (burnished gold)
+  - Success: #2E4A3E (forest green)
+
+  Layout:
+  - H5: Split header (logo left edge, nav right edge)
+  - L5: Magazine spread editorial layout
+  - G9: Featured + grid collection
+  - D4: Media dominant (70/30)
+  - C2: Portrait cards (2:3 aspect)
+  - N4: Parallax scroll effects
+
+  Typography: Editorial serif headlines, refined sans body
+
+  Generated: 2026-01-23
+═══════════════════════════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadFi Launchpad — Golden Hour Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       CSS RESET & BASE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       DESIGN TOKENS
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    :root {
+      /* Color Palette - Golden Hour */
+      --color-bg: #F5EDE0;
+      --color-surface: #FFFEF8;
+      --color-border: #D4C4A8;
+      --color-text-primary: #1B1510;
+      --color-text-secondary: #6B5D4D;
+      --color-accent: #B8860B;
+      --color-accent-hover: #9A7209;
+      --color-success: #2E4A3E;
+      --color-error: #8B3A3A;
+
+      /* Typography */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing Scale (4/8/12/16/24/32/48/64) */
+      --space-4: 4px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --space-48: 48px;
+      --space-64: 64px;
+
+      /* Motion */
+      --ease-gentle: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 300ms;
+      --duration-slow: 500ms;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       REDUCED MOTION
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BASE STYLES
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text-primary);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TYPOGRAPHY
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    h4 {
+      font-size: 1.25rem;
+    }
+
+    .text-caps {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .text-mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       SPLIT HEADER (H5)
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-24) var(--space-48);
+      background: linear-gradient(to bottom, var(--color-bg), transparent);
+      pointer-events: none;
+    }
+
+    .header > * {
+      pointer-events: auto;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--color-accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-surface);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      gap: var(--space-32);
+    }
+
+    .nav-link {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      position: relative;
+      padding: var(--space-8) 0;
+      transition: color var(--duration-fast) var(--ease-gentle);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-accent);
+      transition: width var(--duration-normal) var(--ease-gentle);
+    }
+
+    .nav-link:hover {
+      color: var(--color-text-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: var(--color-accent);
+    }
+
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       PAGE SECTIONS
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .page-section {
+      min-height: 100vh;
+      padding: calc(var(--space-64) + 80px) var(--space-48) var(--space-64);
+      position: relative;
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: var(--space-8) var(--space-16);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      margin-bottom: var(--space-32);
+    }
+
+    .section-label span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LANDING PAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .landing {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-64);
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .landing-content {
+      max-width: 560px;
+    }
+
+    .landing-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-8);
+      margin-bottom: var(--space-24);
+      color: var(--color-text-secondary);
+    }
+
+    .landing-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--color-accent);
+    }
+
+    .landing-title {
+      margin-bottom: var(--space-24);
+    }
+
+    .landing-title em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .landing-description {
+      font-size: 1.125rem;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-48);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .landing-visual {
+      position: relative;
+      height: 70vh;
+      min-height: 480px;
+    }
+
+    .visual-card {
+      position: absolute;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(27, 21, 16, 0.08);
+    }
+
+    .visual-card--main {
+      top: 10%;
+      left: 10%;
+      width: 280px;
+      height: 380px;
+      z-index: 2;
+      animation: float-main 6s ease-in-out infinite;
+    }
+
+    .visual-card--secondary {
+      top: 30%;
+      right: 5%;
+      width: 220px;
+      height: 300px;
+      z-index: 1;
+      animation: float-secondary 8s ease-in-out infinite;
+    }
+
+    .visual-card-content {
+      padding: var(--space-16);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visual-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-16);
+    }
+
+    .visual-badge {
+      padding: var(--space-4) var(--space-8);
+      background: rgba(184, 134, 11, 0.1);
+      border-radius: 2px;
+      font-size: 0.625rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .visual-card-image {
+      flex: 1;
+      background: linear-gradient(135deg, #E8DFD0 0%, #D4C4A8 100%);
+      border-radius: 2px;
+      margin-bottom: var(--space-12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-card-image svg {
+      width: 48px;
+      height: 48px;
+      color: var(--color-accent);
+      opacity: 0.6;
+    }
+
+    .visual-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      margin-bottom: var(--space-4);
+    }
+
+    .visual-card-meta {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    @keyframes float-main {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(0.5deg); }
+    }
+
+    @keyframes float-secondary {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-0.5deg); }
+    }
+
+    /* Parallax layers */
+    .parallax-layer {
+      position: absolute;
+      will-change: transform;
+    }
+
+    .parallax-layer--slow {
+      animation: parallax-slow linear;
+      animation-timeline: scroll();
+    }
+
+    .parallax-layer--medium {
+      animation: parallax-medium linear;
+      animation-timeline: scroll();
+    }
+
+    @keyframes parallax-slow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50px); }
+    }
+
+    @keyframes parallax-medium {
+      from { transform: translateY(0); }
+      to { transform: translateY(-100px); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTONS
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      padding: var(--space-16) var(--space-32);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-gentle);
+      border: none;
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: var(--color-surface);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn--secondary {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn--large {
+      padding: var(--space-24) var(--space-48);
+      font-size: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: var(--space-16);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FORMS
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .form-group {
+      margin-bottom: var(--space-24);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-8);
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-4);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-16);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-text-primary);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      transition: border-color var(--duration-fast) var(--ease-gentle);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .form-input::placeholder {
+      color: var(--color-text-secondary);
+      opacity: 0.6;
+    }
+
+    .form-input--mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236B5D4D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right var(--space-16) center;
+      padding-right: var(--space-48);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-24);
+    }
+
+    .form-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      cursor: pointer;
+    }
+
+    .toggle-track {
+      width: 44px;
+      height: 24px;
+      background: var(--color-border);
+      border-radius: 12px;
+      position: relative;
+      transition: background var(--duration-fast) var(--ease-gentle);
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: var(--color-surface);
+      border-radius: 50%;
+      transition: transform var(--duration-fast) var(--ease-gentle);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .form-toggle input {
+      display: none;
+    }
+
+    .form-toggle input:checked + .toggle-track {
+      background: var(--color-accent);
+    }
+
+    .form-toggle input:checked + .toggle-track::after {
+      transform: translateX(20px);
+    }
+
+    .toggle-label {
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       CARDS & SURFACES
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform var(--duration-normal) var(--ease-gentle),
+                  box-shadow var(--duration-normal) var(--ease-gentle);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px rgba(27, 21, 16, 0.1);
+    }
+
+    .card-image {
+      aspect-ratio: 2/3;
+      background: linear-gradient(135deg, #E8DFD0 0%, #D4C4A8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slow) var(--ease-gentle);
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.05);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: var(--space-12);
+      left: var(--space-12);
+      padding: var(--space-4) var(--space-8);
+      background: var(--color-surface);
+      border-radius: 2px;
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+    }
+
+    .card-content {
+      padding: var(--space-16);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      margin-bottom: var(--space-4);
+    }
+
+    .card-subtitle {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-12);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .card-meta-value {
+      font-family: var(--font-mono);
+      color: var(--color-text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LAUNCH FORM PAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .launch-page {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: var(--space-64);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .launch-form {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: var(--space-32);
+    }
+
+    .launch-form-header {
+      margin-bottom: var(--space-32);
+      padding-bottom: var(--space-24);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .launch-form-title {
+      margin-bottom: var(--space-8);
+    }
+
+    .launch-form-subtitle {
+      color: var(--color-text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .form-section {
+      margin-bottom: var(--space-32);
+    }
+
+    .form-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      margin-bottom: var(--space-16);
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .form-section-title::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      background: var(--color-accent);
+      border-radius: 1px;
+    }
+
+    .launch-preview {
+      position: sticky;
+      top: 120px;
+    }
+
+    .preview-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: var(--space-24);
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-24);
+    }
+
+    .preview-title {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-secondary);
+    }
+
+    .preview-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      font-size: 0.75rem;
+      color: var(--color-success);
+    }
+
+    .preview-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .preview-token {
+      text-align: center;
+      padding: var(--space-32) 0;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--space-24);
+    }
+
+    .preview-token-symbol {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-bottom: var(--space-8);
+    }
+
+    .preview-token-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--color-text-primary);
+    }
+
+    .preview-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+
+    .preview-stat {
+      text-align: center;
+      padding: var(--space-16);
+      background: var(--color-bg);
+      border-radius: 2px;
+    }
+
+    .preview-stat-value {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: var(--space-4);
+    }
+
+    .preview-stat-label {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       AIRDROP PAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .airdrop-page {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--color-border);
+      border-radius: 4px;
+      padding: var(--space-48);
+      text-align: center;
+      background: var(--color-surface);
+      transition: border-color var(--duration-fast) var(--ease-gentle),
+                  background var(--duration-fast) var(--ease-gentle);
+      cursor: pointer;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--color-accent);
+      background: rgba(184, 134, 11, 0.02);
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--space-16);
+      color: var(--color-accent);
+      opacity: 0.6;
+    }
+
+    .upload-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: var(--space-8);
+    }
+
+    .upload-subtitle {
+      color: var(--color-text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: var(--space-24);
+    }
+
+    .upload-formats {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .recipients-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-32);
+    }
+
+    .recipients-table th,
+    .recipients-table td {
+      padding: var(--space-16);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .recipients-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+
+    .recipients-table td {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    .recipients-table tbody tr {
+      transition: background var(--duration-fast) var(--ease-gentle);
+    }
+
+    .recipients-table tbody tr:hover {
+      background: rgba(184, 134, 11, 0.02);
+    }
+
+    .address-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .address-avatar {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, #9A7209 100%);
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FLYWHEEL PAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .flywheel-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-48);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .flywheel-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-48);
+    }
+
+    .flywheel-diagram {
+      width: 300px;
+      height: 300px;
+      position: relative;
+    }
+
+    .flywheel-ring {
+      position: absolute;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
+    }
+
+    .flywheel-ring--outer {
+      width: 100%;
+      height: 100%;
+      border-color: var(--color-accent);
+      opacity: 0.3;
+    }
+
+    .flywheel-ring--middle {
+      width: 70%;
+      height: 70%;
+      top: 15%;
+      left: 15%;
+      animation-duration: 15s;
+      animation-direction: reverse;
+    }
+
+    .flywheel-ring--inner {
+      width: 40%;
+      height: 40%;
+      top: 30%;
+      left: 30%;
+      background: var(--color-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: none;
+    }
+
+    .flywheel-center {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .flywheel-node {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.2);
+    }
+
+    .flywheel-node:nth-child(1) { top: -6px; left: 50%; transform: translateX(-50%); }
+    .flywheel-node:nth-child(2) { top: 50%; right: -6px; transform: translateY(-50%); }
+    .flywheel-node:nth-child(3) { bottom: -6px; left: 50%; transform: translateX(-50%); }
+    .flywheel-node:nth-child(4) { top: 50%; left: -6px; transform: translateY(-50%); }
+
+    .flywheel-config {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: var(--space-32);
+    }
+
+    .config-header {
+      margin-bottom: var(--space-32);
+    }
+
+    .config-title {
+      margin-bottom: var(--space-8);
+    }
+
+    .config-subtitle {
+      color: var(--color-text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .slider-group {
+      margin-bottom: var(--space-32);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-12);
+    }
+
+    .slider-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--color-accent);
+    }
+
+    .slider-track {
+      width: 100%;
+      height: 4px;
+      background: var(--color-border);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .slider-fill {
+      height: 100%;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-gentle);
+    }
+
+    .slider-thumb:hover {
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TOKENS PAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .tokens-page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tokens-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: var(--space-48);
+    }
+
+    .tokens-title-group h2 {
+      margin-bottom: var(--space-8);
+    }
+
+    .tokens-subtitle {
+      color: var(--color-text-secondary);
+    }
+
+    .tokens-filters {
+      display: flex;
+      gap: var(--space-16);
+    }
+
+    .filter-btn {
+      padding: var(--space-8) var(--space-16);
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-gentle);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* G9: Featured + Grid */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: var(--space-24);
+    }
+
+    .token-card--featured {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    .token-card--featured .card-image {
+      aspect-ratio: 2/3;
+    }
+
+    /* Scroll-triggered reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal-up 0.6s var(--ease-gentle) forwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    @keyframes reveal-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Staggered children */
+    .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+    .stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+    .stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+    .stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+    .stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+    .stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       COLOR SWATCHES
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .palette-section {
+      padding: var(--space-64) var(--space-48);
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .palette-header {
+      text-align: center;
+      margin-bottom: var(--space-48);
+    }
+
+    .palette-title {
+      margin-bottom: var(--space-8);
+    }
+
+    .palette-subtitle {
+      color: var(--color-text-secondary);
+    }
+
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-24);
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .swatch {
+      text-align: center;
+    }
+
+    .swatch-color {
+      width: 80px;
+      height: 80px;
+      border-radius: 4px;
+      margin-bottom: var(--space-12);
+      border: 1px solid var(--color-border);
+      transition: transform var(--duration-fast) var(--ease-gentle);
+    }
+
+    .swatch:hover .swatch-color {
+      transform: translateY(-4px);
+    }
+
+    .swatch-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: var(--space-4);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       DIVIDER
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-24);
+      margin: var(--space-32) 0;
+      color: var(--color-text-secondary);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    @media (max-width: 1024px) {
+      .landing,
+      .launch-page,
+      .flywheel-page {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-visual {
+        height: 400px;
+        order: -1;
+      }
+
+      .tokens-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .token-card--featured {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+
+      .token-card--featured .card-image {
+        aspect-ratio: 16/9;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-section {
+        padding: calc(var(--space-48) + 60px) var(--space-24) var(--space-48);
+      }
+
+      .header {
+        padding: var(--space-16) var(--space-24);
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .tokens-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tokens-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-24);
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       UTILITY CLASSES
+       ═══════════════════════════════════════════════════════════════════════ */
+
+    .text-accent { color: var(--color-accent); }
+    .text-secondary { color: var(--color-text-secondary); }
+    .text-center { text-align: center; }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .mb-8 { margin-bottom: var(--space-8); }
+    .mb-16 { margin-bottom: var(--space-16); }
+    .mb-24 { margin-bottom: var(--space-24); }
+    .mb-32 { margin-bottom: var(--space-32); }
+    .mb-48 { margin-bottom: var(--space-48); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HEADER (H5: Split)
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <header class="header">
+    <a href="#" class="logo">
+      <span class="logo-mark">RF</span>
+      RadFi
+    </a>
+    <nav class="nav">
+      <a href="#landing" class="nav-link active">Home</a>
+      <a href="#launch" class="nav-link">Launch</a>
+      <a href="#airdrop" class="nav-link">Airdrop</a>
+      <a href="#flywheel" class="nav-link">Flywheel</a>
+      <a href="#tokens" class="nav-link">Tokens</a>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LANDING PAGE
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <section id="landing" class="page-section">
+    <div class="section-label">
+      <span>01 — Landing</span>
+    </div>
+
+    <div class="landing">
+      <div class="landing-content">
+        <div class="landing-eyebrow text-caps">Bitcoin Runes Launchpad</div>
+        <h1 class="landing-title">Launch tokens with<br><em>quiet confidence</em></h1>
+        <p class="landing-description">
+          RadFi brings institutional-grade token launches to Bitcoin. Create, distribute, and manage runes with precision and elegance.
+        </p>
+        <div class="btn-group">
+          <button class="btn btn--primary btn--large">Connect Wallet</button>
+          <button class="btn btn--secondary btn--large">Learn More</button>
+        </div>
+      </div>
+
+      <div class="landing-visual">
+        <div class="visual-card visual-card--main parallax-layer--medium">
+          <div class="visual-card-content">
+            <div class="visual-card-header">
+              <span class="visual-badge">Live</span>
+              <span class="text-mono text-secondary">R-001</span>
+            </div>
+            <div class="visual-card-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h4 class="visual-card-title">AURELIUS</h4>
+            <div class="visual-card-meta">21,000,000 supply</div>
+          </div>
+        </div>
+
+        <div class="visual-card visual-card--secondary parallax-layer--slow">
+          <div class="visual-card-content">
+            <div class="visual-card-header">
+              <span class="visual-badge">Pending</span>
+            </div>
+            <div class="visual-card-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h4 class="visual-card-title">MERIDIAN</h4>
+            <div class="visual-card-meta">Coming soon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LAUNCH PAGE
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <section id="launch" class="page-section">
+    <div class="section-label">
+      <span>02 — Launch Form</span>
+    </div>
+
+    <div class="launch-page">
+      <div class="launch-form">
+        <div class="launch-form-header">
+          <h2 class="launch-form-title">Create Your Token</h2>
+          <p class="launch-form-subtitle">Configure your Bitcoin rune with precision</p>
+        </div>
+
+        <div class="form-section">
+          <h4 class="form-section-title">Token Identity</h4>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Rune Name</label>
+              <input type="text" class="form-input form-input--mono" placeholder="AURELIUS" value="AURELIUS">
+              <p class="form-hint">Uppercase letters only, 1-26 characters</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Symbol</label>
+              <input type="text" class="form-input" placeholder="₳" value="₳">
+              <p class="form-hint">Single character or emoji</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4 class="form-section-title">Token Economics</h4>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Total Supply</label>
+              <input type="text" class="form-input form-input--mono" placeholder="21000000" value="21,000,000">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Divisibility</label>
+              <select class="form-input form-select">
+                <option>0 — Whole units only</option>
+                <option selected>8 — Standard precision</option>
+                <option>18 — High precision</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4 class="form-section-title">Launch Settings</h4>
+
+          <div class="form-group">
+            <label class="form-toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-track"></span>
+              <span class="toggle-label">Turbo Mode</span>
+            </label>
+            <p class="form-hint" style="margin-left: 56px;">Accelerated processing for faster deployment</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-toggle">
+              <input type="checkbox">
+              <span class="toggle-track"></span>
+              <span class="toggle-label">Enable Flywheel</span>
+            </label>
+            <p class="form-hint" style="margin-left: 56px;">Automated distribution mechanism</p>
+          </div>
+        </div>
+
+        <div class="section-divider">Review</div>
+
+        <button class="btn btn--primary" style="width: 100%;">Deploy Token</button>
+      </div>
+
+      <div class="launch-preview">
+        <div class="preview-card">
+          <div class="preview-header">
+            <span class="preview-title">Token Preview</span>
+            <span class="preview-status">Ready</span>
+          </div>
+
+          <div class="preview-token">
+            <div class="preview-token-symbol">₳ AURELIUS</div>
+            <div class="preview-token-name">Bitcoin Rune</div>
+          </div>
+
+          <div class="preview-stats">
+            <div class="preview-stat">
+              <div class="preview-stat-value">21M</div>
+              <div class="preview-stat-label">Total Supply</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-value">8</div>
+              <div class="preview-stat-label">Decimals</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-value">Yes</div>
+              <div class="preview-stat-label">Turbo</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-value">No</div>
+              <div class="preview-stat-label">Flywheel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       AIRDROP PAGE
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <section id="airdrop" class="page-section">
+    <div class="section-label">
+      <span>03 — Airdrop Tool</span>
+    </div>
+
+    <div class="airdrop-page">
+      <h2 class="mb-8">Batch Distribution</h2>
+      <p class="text-secondary mb-48">Upload your recipient list to distribute tokens at scale</p>
+
+      <div class="upload-zone">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <h3 class="upload-title">Drop your CSV file here</h3>
+        <p class="upload-subtitle">or click to browse files</p>
+        <p class="upload-formats">.csv, .xlsx supported — max 10,000 recipients</p>
+      </div>
+
+      <table class="recipients-table">
+        <thead>
+          <tr>
+            <th>Recipient Address</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="address-cell">
+                <div class="address-avatar"></div>
+                bc1q...7x4m
+              </div>
+            </td>
+            <td>1,000 ₳</td>
+            <td class="text-accent">Pending</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="address-cell">
+                <div class="address-avatar"></div>
+                bc1q...9k2p
+              </div>
+            </td>
+            <td>2,500 ₳</td>
+            <td class="text-accent">Pending</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="address-cell">
+                <div class="address-avatar"></div>
+                bc1q...3n8r
+              </div>
+            </td>
+            <td>500 ₳</td>
+            <td class="text-accent">Pending</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="address-cell">
+                <div class="address-avatar"></div>
+                bc1q...5t6w
+              </div>
+            </td>
+            <td>1,750 ₳</td>
+            <td class="text-accent">Pending</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: var(--space-32); display: flex; justify-content: space-between; align-items: center;">
+        <div class="text-secondary">
+          <span class="text-mono">4 recipients</span> — <span class="text-mono">5,750 ₳</span> total
+        </div>
+        <button class="btn btn--primary">Execute Airdrop</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FLYWHEEL PAGE
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <section id="flywheel" class="page-section">
+    <div class="section-label">
+      <span>04 — Flywheel Configuration</span>
+    </div>
+
+    <div class="flywheel-page">
+      <div class="flywheel-visual">
+        <div class="flywheel-diagram">
+          <div class="flywheel-ring flywheel-ring--outer">
+            <div class="flywheel-node"></div>
+            <div class="flywheel-node"></div>
+            <div class="flywheel-node"></div>
+            <div class="flywheel-node"></div>
+          </div>
+          <div class="flywheel-ring flywheel-ring--middle"></div>
+          <div class="flywheel-ring flywheel-ring--inner">
+            <span class="flywheel-center">Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flywheel-config">
+        <div class="config-header">
+          <h2 class="config-title">Flywheel Settings</h2>
+          <p class="config-subtitle">Configure automated distribution parameters</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Distribution Rate</span>
+            <span class="slider-value">2.5%</span>
+          </div>
+          <div class="slider-track">
+            <div class="slider-fill" style="width: 25%;"></div>
+            <div class="slider-thumb" style="left: 25%;"></div>
+          </div>
+          <p class="form-hint" style="margin-top: var(--space-8);">Percentage of transactions redirected to holders</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Minimum Hold Time</span>
+            <span class="slider-value">7 days</span>
+          </div>
+          <div class="slider-track">
+            <div class="slider-fill" style="width: 50%;"></div>
+            <div class="slider-thumb" style="left: 50%;"></div>
+          </div>
+          <p class="form-hint" style="margin-top: var(--space-8);">Eligibility period for distribution rewards</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">Maximum Cap</span>
+            <span class="slider-value">100,000 ₳</span>
+          </div>
+          <div class="slider-track">
+            <div class="slider-fill" style="width: 75%;"></div>
+            <div class="slider-thumb" style="left: 75%;"></div>
+          </div>
+          <p class="form-hint" style="margin-top: var(--space-8);">Maximum tokens per distribution cycle</p>
+        </div>
+
+        <div class="section-divider">Status</div>
+
+        <div class="form-group">
+          <label class="form-toggle">
+            <input type="checkbox" checked>
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Flywheel Active</span>
+          </label>
+        </div>
+
+        <button class="btn btn--secondary" style="width: 100%;">Save Configuration</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       TOKENS PAGE
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <section id="tokens" class="page-section">
+    <div class="section-label">
+      <span>05 — Token Gallery</span>
+    </div>
+
+    <div class="tokens-page">
+      <div class="tokens-header">
+        <div class="tokens-title-group">
+          <h2>Launched Tokens</h2>
+          <p class="tokens-subtitle">Browse runes deployed through RadFi</p>
+        </div>
+        <div class="tokens-filters">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Live</button>
+          <button class="filter-btn">Pending</button>
+          <button class="filter-btn">Completed</button>
+        </div>
+      </div>
+
+      <div class="tokens-grid stagger-children">
+        <!-- Featured Token (C2: Portrait) -->
+        <div class="card token-card--featured reveal-on-scroll">
+          <div class="card-image">
+            <span class="card-badge">Featured</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">AURELIUS</h3>
+            <p class="card-subtitle">The standard of excellence</p>
+            <div class="card-meta">
+              <span>Supply: <span class="card-meta-value">21,000,000</span></span>
+              <span class="text-accent">Live</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Tokens -->
+        <div class="card reveal-on-scroll">
+          <div class="card-image">
+            <span class="card-badge">New</span>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">MERIDIAN</h3>
+            <p class="card-subtitle">Precision timing protocol</p>
+            <div class="card-meta">
+              <span>Supply: <span class="card-meta-value">10,000,000</span></span>
+              <span class="text-accent">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal-on-scroll">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3 class="card-title">PATINA</h3>
+            <p class="card-subtitle">Aged to perfection</p>
+            <div class="card-meta">
+              <span>Supply: <span class="card-meta-value">5,000,000</span></span>
+              <span>Live</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal-on-scroll">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3 class="card-title">SOVEREIGN</h3>
+            <p class="card-subtitle">True ownership</p>
+            <div class="card-meta">
+              <span>Supply: <span class="card-meta-value">100,000,000</span></span>
+              <span>Live</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal-on-scroll">
+          <div class="card-image"></div>
+          <div class="card-content">
+            <h3 class="card-title">VESTIBULE</h3>
+            <p class="card-subtitle">Gateway protocol</p>
+            <div class="card-meta">
+              <span>Supply: <span class="card-meta-value">50,000,000</span></span>
+              <span>Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       COLOR PALETTE SWATCHES
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <section class="palette-section">
+    <div class="palette-header">
+      <h2 class="palette-title">Golden Hour Palette</h2>
+      <p class="palette-subtitle">Warm luxury inspired by magic hour light</p>
+    </div>
+
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-color" style="background: #F5EDE0;"></div>
+        <div class="swatch-name">Background</div>
+        <div class="swatch-hex">#F5EDE0</div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background: #FFFEF8;"></div>
+        <div class="swatch-name">Surface</div>
+        <div class="swatch-hex">#FFFEF8</div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background: #D4C4A8;"></div>
+        <div class="swatch-name">Border</div>
+        <div class="swatch-hex">#D4C4A8</div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background: #1B1510;"></div>
+        <div class="swatch-name">Text Primary</div>
+        <div class="swatch-hex">#1B1510</div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background: #6B5D4D;"></div>
+        <div class="swatch-name">Text Secondary</div>
+        <div class="swatch-hex">#6B5D4D</div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background: #B8860B;"></div>
+        <div class="swatch-name">Accent</div>
+        <div class="swatch-hex">#B8860B</div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-color" style="background: #2E4A3E;"></div>
+        <div class="swatch-name">Success</div>
+        <div class="swatch-hex">#2E4A3E</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <footer style="padding: var(--space-48); text-align: center; border-top: 1px solid var(--color-border);">
+    <p class="text-secondary" style="font-size: 0.875rem;">
+      RadFi Launchpad — Golden Hour Theme Preview
+    </p>
+    <p class="text-mono text-secondary" style="font-size: 0.75rem; margin-top: var(--space-8);">
+      DNA: H5-L5-G9-D4-C2-N4
+    </p>
+  </footer>
+
+</body>
+</html>

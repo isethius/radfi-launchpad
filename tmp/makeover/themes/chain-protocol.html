@@ -1,0 +1,1734 @@
+<!--
+  ╔════════════════════════════════════════════════════════════════════════════╗
+  ║  THEME PROPOSAL: Chain Protocol                                            ║
+  ║  App: RadFi Launchpad                                                      ║
+  ╠════════════════════════════════════════════════════════════════════════════╣
+  ║  DNA: H2-L8-G6-D7-C4-N5                                                    ║
+  ║    H2 = Left sidebar layout                                                ║
+  ║    L8 = Bento grid                                                         ║
+  ║    G6 = Masonry arrangement                                                ║
+  ║    D7 = Tabbed panels                                                      ║
+  ║    C4 = Text row cards                                                     ║
+  ║    N5 = Kinetic motion                                                     ║
+  ╠════════════════════════════════════════════════════════════════════════════╣
+  ║  Palette: Protocol Blue                                                    ║
+  ║    Primary:    #5E6AD2 (Electric Indigo)                                   ║
+  ║    Background: #0A0A0F (Deep Void)                                         ║
+  ║    Surface:    #15151A (Soft Surface)                                      ║
+  ║    Muted:      #9CA3AF (Muted Text)                                        ║
+  ║    Accent:     #00D4FF (Accent Cyan)                                       ║
+  ║    Success:    #10B981 (Success Green)                                     ║
+  ╠════════════════════════════════════════════════════════════════════════════╣
+  ║  References: Linear, Raycast, Framer                                       ║
+  ║  Direction: Modern Web3 builder - powerful, technical, cutting-edge        ║
+  ╚════════════════════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chain Protocol Theme - RadFi Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES - Protocol Blue Palette
+       ═══════════════════════════════════════════════════════════════════════ */
+    :root {
+      --primary: #5E6AD2;
+      --primary-hover: #6E7AE2;
+      --primary-glow: rgba(94, 106, 210, 0.4);
+      --bg-void: #0A0A0F;
+      --bg-surface: #15151A;
+      --bg-elevated: #1C1C24;
+      --bg-hover: #22222C;
+      --text-primary: #F4F4F5;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent-cyan: #00D4FF;
+      --accent-cyan-glow: rgba(0, 212, 255, 0.3);
+      --success: #10B981;
+      --success-glow: rgba(16, 185, 129, 0.3);
+      --warning: #F59E0B;
+      --error: #EF4444;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.12);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Fira Code', 'SF Mono', Consolas, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 40px var(--primary-glow);
+
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-bounce: 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       AMBIENT FLOATING ORBS - N5 Kinetic Motion
+       ═══════════════════════════════════════════════════════════════════════ */
+    .ambient-orbs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%);
+      bottom: 10%;
+      left: 20%;
+      animation-delay: -7s;
+      animation-duration: 25s;
+    }
+
+    .orb-3 {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      top: 40%;
+      right: 30%;
+      animation-delay: -14s;
+      animation-duration: 18s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -40px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(40px, 30px) scale(1.02); }
+    }
+
+    /* Breathing effect on orbs */
+    @keyframes breathe {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.5; }
+    }
+
+    .orb {
+      animation: float 20s infinite ease-in-out, breathe 8s infinite ease-in-out;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       LAYOUT - H2 Left Sidebar + L8 Bento Grid
+       ═══════════════════════════════════════════════════════════════════════ */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent-cyan) 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .logo-text span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Sidebar Navigation - D7 Tabbed Panels */
+    .nav-section {
+      padding: 16px 12px;
+      flex: 1;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0 8px;
+      margin-bottom: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-bottom: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--primary-glow) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+
+    .nav-item:hover::before {
+      opacity: 0.5;
+    }
+
+    .nav-item.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-hover);
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .nav-text {
+      font-size: 14px;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .wallet-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .wallet-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent-cyan) 100%);
+      border-radius: 50%;
+    }
+
+    .wallet-info {
+      flex: 1;
+    }
+
+    .wallet-address {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .wallet-badge {
+      font-size: 10px;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wallet-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      height: 64px;
+      background: rgba(21, 21, 26, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .auth-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--success);
+    }
+
+    /* Page Container */
+    .page-container {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BENTO GRID LAYOUT - G6 Masonry
+       ═══════════════════════════════════════════════════════════════════════ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition-bounce);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Bento sizes */
+    .bento-full { grid-column: span 12; }
+    .bento-half { grid-column: span 6; }
+    .bento-third { grid-column: span 4; }
+    .bento-two-thirds { grid-column: span 8; }
+    .bento-quarter { grid-column: span 3; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       BUTTONS - Magnetic Hover Effect
+       ═══════════════════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-bounce);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #7C85E8 100%);
+      color: var(--text-primary);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 24px var(--primary-glow), var(--shadow-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 15px;
+      border-radius: var(--radius-lg);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       FORM ELEMENTS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    textarea.form-input {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Slider */
+    .slider-container {
+      margin-bottom: 16px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .slider-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-cyan);
+    }
+
+    .slider {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-void);
+      border-radius: 3px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px var(--primary-glow);
+      transition: transform var(--transition-bounce);
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .slider-track {
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent-cyan) 100%);
+      border-radius: 3px;
+    }
+
+    /* Toggle */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toggle {
+      width: 48px;
+      height: 26px;
+      background: var(--bg-void);
+      border-radius: 13px;
+      cursor: pointer;
+      position: relative;
+      transition: background var(--transition-fast);
+    }
+
+    .toggle.active {
+      background: var(--primary);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: var(--text-primary);
+      border-radius: 50%;
+      transition: transform var(--transition-bounce);
+    }
+
+    .toggle.active::after {
+      transform: translateX(22px);
+    }
+
+    /* Select / Fee Tier */
+    .fee-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fee-tier-option {
+      padding: 12px;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .fee-tier-option:hover {
+      border-color: var(--border-hover);
+    }
+
+    .fee-tier-option.selected {
+      border-color: var(--primary);
+      background: rgba(94, 106, 210, 0.1);
+    }
+
+    .fee-tier-value {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fee-tier-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       TEXT ROW CARDS - C4
+       ═══════════════════════════════════════════════════════════════════════ */
+    .row-card {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      transition: all var(--transition-fast);
+    }
+
+    .row-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-hover);
+      transform: translateX(4px);
+    }
+
+    .row-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-void);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      font-size: 16px;
+    }
+
+    .row-content {
+      flex: 1;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .row-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .row-value {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent-cyan);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       CONSOLE OUTPUT
+       ═══════════════════════════════════════════════════════════════════════ */
+    .console {
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .console-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .console-body {
+      padding: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .console-line {
+      display: flex;
+      gap: 12px;
+      opacity: 0;
+      animation: consoleFadeIn 0.3s ease-out forwards;
+    }
+
+    .console-line:nth-child(1) { animation-delay: 0.1s; }
+    .console-line:nth-child(2) { animation-delay: 0.2s; }
+    .console-line:nth-child(3) { animation-delay: 0.3s; }
+    .console-line:nth-child(4) { animation-delay: 0.4s; }
+    .console-line:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes consoleFadeIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .console-time {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .console-msg {
+      color: var(--text-secondary);
+    }
+
+    .console-msg.success { color: var(--success); }
+    .console-msg.info { color: var(--accent-cyan); }
+    .console-msg.warning { color: var(--warning); }
+    .console-msg.error { color: var(--error); }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       PROGRESS INDICATORS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .progress-bar {
+      height: 6px;
+      background: var(--bg-void);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent-cyan) 100%);
+      border-radius: 3px;
+      transition: width 0.5s ease-out;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       COMPARISON TABLE
+       ═══════════════════════════════════════════════════════════════════════ */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+    }
+
+    .comparison-table td {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .comparison-table tr:hover td {
+      background: var(--bg-hover);
+    }
+
+    .comparison-table .highlight {
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       PALETTE SECTION
+       ═══════════════════════════════════════════════════════════════════════ */
+    .palette-section {
+      padding: 32px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .palette-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .palette-grid {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-swatch {
+      width: 100px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-void);
+      border: 1px solid var(--border);
+    }
+
+    .swatch-color {
+      height: 60px;
+    }
+
+    .swatch-info {
+      padding: 10px;
+    }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       WALLET CONNECT PAGE
+       ═══════════════════════════════════════════════════════════════════════ */
+    .connect-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 64px);
+      padding: 40px;
+    }
+
+    .connect-card {
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .connect-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent-cyan) 100%);
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 36px;
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .connect-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .connect-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .connect-features {
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .connect-features-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .connect-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .connect-feature-icon {
+      width: 20px;
+      height: 20px;
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--success);
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .connect-feature-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       PAGE SECTIONS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .page-section {
+      margin-bottom: 48px;
+    }
+
+    .page-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-number {
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Social Links Grid */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .social-input {
+      position: relative;
+    }
+
+    .social-input .form-input {
+      padding-left: 40px;
+    }
+
+    .social-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       STAGGERED FADE ANIMATIONS
+       ═══════════════════════════════════════════════════════════════════════ */
+    .stagger-item {
+      opacity: 0;
+      animation: staggerFadeUp 0.5s ease-out forwards;
+    }
+
+    .stagger-item:nth-child(1) { animation-delay: 0.05s; }
+    .stagger-item:nth-child(2) { animation-delay: 0.1s; }
+    .stagger-item:nth-child(3) { animation-delay: 0.15s; }
+    .stagger-item:nth-child(4) { animation-delay: 0.2s; }
+    .stagger-item:nth-child(5) { animation-delay: 0.25s; }
+    .stagger-item:nth-child(6) { animation-delay: 0.3s; }
+
+    @keyframes staggerFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-elevated);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--bg-hover);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════════════════ */
+    @media (max-width: 1200px) {
+      .bento-half { grid-column: span 12; }
+      .bento-third { grid-column: span 6; }
+      .bento-two-thirds { grid-column: span 12; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .bento-third { grid-column: span 12; }
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+      .fee-tier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-text">RadFi Launchpad <span>by YEN</span></div>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Tools</div>
+        <div class="nav-item active">
+          <div class="nav-icon">🪙</div>
+          <span class="nav-text">Create Token</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">🎯</div>
+          <span class="nav-text">Airdrop Tool</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">🔄</div>
+          <span class="nav-text">Flywheel</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">📦</div>
+          <span class="nav-text">My Tokens</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="wallet-status">
+          <div class="wallet-avatar"></div>
+          <div class="wallet-info">
+            <div class="wallet-address">bc1q...7x4f</div>
+            <div class="wallet-badge">Connected</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <h1 class="header-title">Create Token</h1>
+        <div class="header-actions">
+          <div class="auth-badge">
+            <span>●</span> Authenticated
+          </div>
+          <button class="btn btn-secondary btn-icon">⚙</button>
+        </div>
+      </header>
+
+      <!-- Color Palette Display -->
+      <section class="palette-section">
+        <h3 class="palette-title">Protocol Blue — Color Palette</h3>
+        <div class="palette-grid">
+          <div class="palette-swatch">
+            <div class="swatch-color" style="background: #5E6AD2;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Primary</div>
+              <div class="swatch-hex">#5E6AD2</div>
+            </div>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-color" style="background: #0A0A0F;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Deep Void</div>
+              <div class="swatch-hex">#0A0A0F</div>
+            </div>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-color" style="background: #15151A;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Surface</div>
+              <div class="swatch-hex">#15151A</div>
+            </div>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-color" style="background: #9CA3AF;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Muted</div>
+              <div class="swatch-hex">#9CA3AF</div>
+            </div>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-color" style="background: #00D4FF;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Accent Cyan</div>
+              <div class="swatch-hex">#00D4FF</div>
+            </div>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-color" style="background: #10B981;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Success</div>
+              <div class="swatch-hex">#10B981</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 1: Create Token Form -->
+      <div class="page-container">
+        <div class="bento-grid">
+          <!-- Token Details Card -->
+          <div class="bento-card bento-two-thirds stagger-item">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-icon">🪙</div>
+                Token Details
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label class="form-label">Token Name</label>
+                <input type="text" class="form-input" placeholder="e.g., YEN Token">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Symbol</label>
+                <input type="text" class="form-input form-input-mono" placeholder="e.g., YEN">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Total Supply</label>
+                <input type="text" class="form-input form-input-mono" placeholder="e.g., 1,000,000,000">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Decimals</label>
+                <input type="text" class="form-input form-input-mono" placeholder="18" value="18">
+              </div>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span class="slider-label">LP Allocation</span>
+                <span class="slider-value">50%</span>
+              </div>
+              <input type="range" class="slider" min="0" max="100" value="50">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Fee Tier</label>
+              <div class="fee-tier-grid">
+                <div class="fee-tier-option">
+                  <div class="fee-tier-value">0.3%</div>
+                  <div class="fee-tier-label">Standard</div>
+                </div>
+                <div class="fee-tier-option selected">
+                  <div class="fee-tier-value">0.5%</div>
+                  <div class="fee-tier-label">Moderate</div>
+                </div>
+                <div class="fee-tier-option">
+                  <div class="fee-tier-value">1.0%</div>
+                  <div class="fee-tier-label">High</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links Card -->
+          <div class="bento-card bento-third stagger-item">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-icon">🔗</div>
+                Social Links
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Twitter</label>
+              <div class="social-input">
+                <span class="social-icon">𝕏</span>
+                <input type="text" class="form-input" placeholder="@username" style="padding-left: 40px;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telegram</label>
+              <div class="social-input">
+                <span class="social-icon">✈</span>
+                <input type="text" class="form-input" placeholder="t.me/group" style="padding-left: 40px;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Website</label>
+              <div class="social-input">
+                <span class="social-icon">🌐</span>
+                <input type="text" class="form-input" placeholder="https://" style="padding-left: 40px;">
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+              ⚡ Launch Token
+            </button>
+          </div>
+
+          <!-- Airdrop Tool Card -->
+          <div class="bento-card bento-half stagger-item">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-icon">🎯</div>
+                Airdrop Tool
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Rune ID</label>
+                <input type="text" class="form-input form-input-mono" placeholder="840000:1">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Decimals</label>
+                <input type="text" class="form-input form-input-mono" placeholder="8">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Amount Each</label>
+                <input type="text" class="form-input form-input-mono" placeholder="1000">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Recipients (one address per line)</label>
+              <textarea class="form-input form-input-mono" placeholder="bc1q...&#10;bc1p...&#10;bc1q..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <button class="btn btn-secondary">📋 Parse Recipients</button>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                  <span style="font-size: 12px; color: var(--text-muted);">Progress</span>
+                  <span style="font-size: 12px; color: var(--accent-cyan); font-family: var(--font-mono);">24/100</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 24%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flywheel Config Card -->
+          <div class="bento-card bento-half stagger-item">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-icon">🔄</div>
+                Flywheel Configuration
+              </div>
+              <div class="toggle-container">
+                <span style="font-size: 13px; color: var(--text-secondary);">Enable</span>
+                <div class="toggle active"></div>
+              </div>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span class="slider-label">Fee Rate</span>
+                <span class="slider-value">2.5%</span>
+              </div>
+              <input type="range" class="slider" min="0" max="10" value="25">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="slider-container">
+                <div class="slider-header">
+                  <span class="slider-label">LP Rewards</span>
+                  <span class="slider-value">40%</span>
+                </div>
+                <input type="range" class="slider" min="0" max="100" value="40">
+              </div>
+              <div class="slider-container">
+                <div class="slider-header">
+                  <span class="slider-label">Buybacks</span>
+                  <span class="slider-value">25%</span>
+                </div>
+                <input type="range" class="slider" min="0" max="100" value="25">
+              </div>
+              <div class="slider-container">
+                <div class="slider-header">
+                  <span class="slider-label">Treasury</span>
+                  <span class="slider-value">20%</span>
+                </div>
+                <input type="range" class="slider" min="0" max="100" value="20">
+              </div>
+              <div class="slider-container">
+                <div class="slider-header">
+                  <span class="slider-label">Holder Airdrops</span>
+                  <span class="slider-value">15%</span>
+                </div>
+                <input type="range" class="slider" min="0" max="100" value="15">
+              </div>
+            </div>
+          </div>
+
+          <!-- My Tokens Card -->
+          <div class="bento-card bento-full stagger-item">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-icon">📦</div>
+                My Tokens
+              </div>
+              <button class="btn btn-ghost">View All →</button>
+            </div>
+
+            <div class="row-card">
+              <div class="row-icon">🔷</div>
+              <div class="row-content">
+                <div class="row-title">YEN Token</div>
+                <div class="row-subtitle">Symbol: YEN · Decimals: 18</div>
+              </div>
+              <div class="row-value">1,000,000,000</div>
+            </div>
+
+            <div class="row-card">
+              <div class="row-icon">🟣</div>
+              <div class="row-content">
+                <div class="row-title">RadFi Points</div>
+                <div class="row-subtitle">Symbol: RADFI · Decimals: 8</div>
+              </div>
+              <div class="row-value">500,000,000</div>
+            </div>
+
+            <div class="row-card">
+              <div class="row-icon">🟢</div>
+              <div class="row-content">
+                <div class="row-title">Protocol Governance</div>
+                <div class="row-subtitle">Symbol: PGOV · Decimals: 18</div>
+              </div>
+              <div class="row-value">100,000,000</div>
+            </div>
+          </div>
+
+          <!-- Flywheel Comparison Table -->
+          <div class="bento-card bento-full stagger-item">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-icon">📊</div>
+                Flywheel Impact Comparison
+              </div>
+            </div>
+
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Without Flywheel</th>
+                  <th>With Flywheel</th>
+                  <th>Difference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LP APY</td>
+                  <td>12.5%</td>
+                  <td class="highlight">28.4%</td>
+                  <td style="color: var(--success);">+15.9%</td>
+                </tr>
+                <tr>
+                  <td>Token Buyback Volume</td>
+                  <td>$0</td>
+                  <td class="highlight">$45,000/mo</td>
+                  <td style="color: var(--success);">+$45,000</td>
+                </tr>
+                <tr>
+                  <td>Holder Distribution</td>
+                  <td>Manual</td>
+                  <td class="highlight">Automatic</td>
+                  <td style="color: var(--accent-cyan);">Automated</td>
+                </tr>
+                <tr>
+                  <td>Treasury Growth</td>
+                  <td>0%</td>
+                  <td class="highlight">20% of fees</td>
+                  <td style="color: var(--success);">Sustainable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Console Output -->
+          <div class="bento-card bento-full stagger-item" style="padding: 0;">
+            <div class="console">
+              <div class="console-header">
+                <div class="console-title">
+                  <span>▼</span> Console Output
+                </div>
+                <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px;">Clear</button>
+              </div>
+              <div class="console-body">
+                <div class="console-line">
+                  <span class="console-time">[14:32:01]</span>
+                  <span class="console-msg info">Initializing RadFi Launchpad...</span>
+                </div>
+                <div class="console-line">
+                  <span class="console-time">[14:32:02]</span>
+                  <span class="console-msg success">Wallet connected: bc1q...7x4f</span>
+                </div>
+                <div class="console-line">
+                  <span class="console-time">[14:32:03]</span>
+                  <span class="console-msg">Fetching token balances...</span>
+                </div>
+                <div class="console-line">
+                  <span class="console-time">[14:32:04]</span>
+                  <span class="console-msg success">Found 3 tokens in wallet</span>
+                </div>
+                <div class="console-line">
+                  <span class="console-time">[14:32:05]</span>
+                  <span class="console-msg info">Ready for token deployment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2: Wallet Connect (separate section) -->
+      <div class="connect-page" style="display: none;">
+        <div class="connect-card">
+          <div class="connect-icon">💼</div>
+          <h2 class="connect-title">Connect Your Wallet</h2>
+          <p class="connect-subtitle">Connect your Xverse wallet to launch tokens on RadFi</p>
+
+          <button class="btn btn-primary btn-lg" style="width: 100%;">
+            🔗 Connect Xverse Wallet
+          </button>
+
+          <div class="connect-features">
+            <h4 class="connect-features-title">Why Xverse?</h4>
+            <div class="connect-feature">
+              <div class="connect-feature-icon">✓</div>
+              <span class="connect-feature-text">Native Bitcoin & Ordinals support with built-in Runes compatibility</span>
+            </div>
+            <div class="connect-feature">
+              <div class="connect-feature-icon">✓</div>
+              <span class="connect-feature-text">Secure key management with hardware wallet integration</span>
+            </div>
+            <div class="connect-feature">
+              <div class="connect-feature-icon">✓</div>
+              <span class="connect-feature-text">Seamless transaction signing for token launches</span>
+            </div>
+            <div class="connect-feature">
+              <div class="connect-feature-icon">✓</div>
+              <span class="connect-feature-text">Full RadFi protocol integration for DeFi operations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Simple interactivity for demo purposes
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.toggle').forEach(toggle => {
+      toggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+
+    document.querySelectorAll('.fee-tier-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.fee-tier-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+
+    // Magnetic button effect
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.addEventListener('mousemove', function(e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        this.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.02)`;
+      });
+      btn.addEventListener('mouseleave', function() {
+        this.style.transform = '';
+      });
+    });
+
+    // Slider value update
+    document.querySelectorAll('.slider').forEach(slider => {
+      slider.addEventListener('input', function() {
+        const value = this.parentElement.querySelector('.slider-value');
+        if (value) {
+          value.textContent = this.value + '%';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadFi Launchpad – Makeover Proposals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0A0A0A;
+      color: #E8E8E8;
+      min-height: 100vh;
+      padding: 64px 48px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 48px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 1rem;
+    }
+
+    .subtitle span {
+      color: #F7931A;
+    }
+
+    .meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      font-size: 0.875rem;
+      color: #666;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: #666;
+    }
+
+    .section-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #F7931A;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      margin-top: 48px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      display: block;
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #333;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+    }
+
+    .card-preview {
+      aspect-ratio: 16/10;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-preview-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* New theme previews */
+    .cyber-vault .card-preview-bg {
+      background: linear-gradient(135deg, #0a0e14 0%, #151b23 50%, #1b2838 100%);
+      color: #2dd4bf;
+    }
+
+    .sakura-mint .card-preview-bg {
+      background: linear-gradient(135deg, #FAFAF6 0%, #f0ede8 50%, #e8e4de 100%);
+      color: #6B8E5D;
+    }
+
+    .neon-exchange .card-preview-bg {
+      background: linear-gradient(135deg, #0D0A1A 0%, #161229 50%, #1a1433 100%);
+      color: #FF2D92;
+    }
+
+    /* Older theme previews */
+    .bitcoin-vault .card-preview-bg {
+      background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+      color: #F7931A;
+    }
+
+    .digital-gold .card-preview-bg {
+      background: linear-gradient(135deg, #0F0F0F 0%, #1C1814 100%);
+      color: #D4AF37;
+    }
+
+    .chain-protocol .card-preview-bg {
+      background: linear-gradient(135deg, #0A0A0F 0%, #15151A 100%);
+      color: #5E6AD2;
+    }
+
+    .golden-hour .card-preview-bg {
+      background: linear-gradient(135deg, #1a1612 0%, #2a2218 100%);
+      color: #FFD700;
+    }
+
+    .sakura-protocol .card-preview-bg {
+      background: linear-gradient(135deg, #1a0a14 0%, #2a1220 100%);
+      color: #FFB7C5;
+    }
+
+    .void-signal .card-preview-bg {
+      background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+      color: #00FF88;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-dna {
+      font-family: ui-monospace, 'SF Mono', monospace;
+      font-size: 0.75rem;
+      color: #666;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card-palette {
+      display: flex;
+      gap: 4px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 100px;
+      color: #888;
+    }
+
+    .tag.new {
+      background: rgba(247, 147, 26, 0.2);
+      color: #F7931A;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid #222;
+      text-align: center;
+      color: #666;
+      font-size: 0.875rem;
+    }
+
+    footer code {
+      background: rgba(255,255,255,0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: ui-monospace, monospace;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 32px 24px; }
+      h1 { font-size: 1.75rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Makeover Proposals</h1>
+      <p class="subtitle">Theme concepts for <span>RadFi Launchpad</span></p>
+      <div class="meta">
+        <div class="meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Latest: January 25, 2026
+        </div>
+        <div class="meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <polyline points="2,17 12,22 22,17"></polyline>
+            <polyline points="2,12 12,17 22,12"></polyline>
+          </svg>
+          9 themes available
+        </div>
+      </div>
+    </header>
+
+    <h2 class="section-title">Latest Proposals (Jan 25)</h2>
+    <div class="grid">
+      <!-- Cyber Vault - NEW -->
+      <a href="cyber-vault.html" class="card cyber-vault">
+        <div class="card-preview">
+          <div class="card-preview-bg">CV</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Cyber Vault</h2>
+          <p class="card-dna">DNA: H4-L6-G5-D3-C6-N4</p>
+          <p class="card-desc">Financial precision meets mission control. Deep navy-teal palette with silver accents, floating header, dashboard panels, and parallax scroll effects.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #0a0e14;"></div>
+            <div class="swatch" style="background: #151b23;"></div>
+            <div class="swatch" style="background: #2dd4bf;"></div>
+            <div class="swatch" style="background: #d4a574;"></div>
+            <div class="swatch" style="background: #9ca8b7;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag new">New</span>
+            <span class="tag">Fintech</span>
+            <span class="tag">Parallax</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Sakura Mint - NEW -->
+      <a href="sakura-mint.html" class="card sakura-mint">
+        <div class="card-preview">
+          <div class="card-preview-bg">SM</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Sakura Mint</h2>
+          <p class="card-dna">DNA: H7-L1-G2-D9-C2-N3</p>
+          <p class="card-desc">Serene light theme with Japanese minimalism. Warm cream background, sage green accent, centered layout, portrait cards, and subtle scroll reveals.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #FAFAF6;"></div>
+            <div class="swatch" style="background: #6B8E5D;"></div>
+            <div class="swatch" style="background: #3D3A36;"></div>
+            <div class="swatch" style="background: #F4C4B5;"></div>
+            <div class="swatch" style="background: #e8e4de;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag new">New</span>
+            <span class="tag">Light Theme</span>
+            <span class="tag">Minimalist</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Neon Exchange - NEW -->
+      <a href="neon-exchange.html" class="card neon-exchange">
+        <div class="card-preview">
+          <div class="card-preview-bg">NE</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Neon Exchange</h2>
+          <p class="card-dna">DNA: H2-L8-G3-D6-C5-N5</p>
+          <p class="card-desc">Cyberpunk energy with constant ambient motion. Deep purple-black with hot magenta and electric cyan, sidebar navigation, bento grid, and kinetic effects.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #0D0A1A;"></div>
+            <div class="swatch" style="background: #FF2D92;"></div>
+            <div class="swatch" style="background: #00F0FF;"></div>
+            <div class="swatch" style="background: #FFB347;"></div>
+            <div class="swatch" style="background: #161229;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag new">New</span>
+            <span class="tag">Cyberpunk</span>
+            <span class="tag">Kinetic</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <h2 class="section-title">Previous Proposals</h2>
+    <div class="grid">
+      <!-- Bitcoin Vault -->
+      <a href="bitcoin-vault.html" class="card bitcoin-vault">
+        <div class="card-preview">
+          <div class="card-preview-bg">BV</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Bitcoin Vault</h2>
+          <p class="card-dna">DNA: H1-L6-G5-D1-C1-N3</p>
+          <p class="card-desc">Premium fintech aesthetic inspired by Stripe and Mercury. Bitcoin orange used sparingly for key actions, with dashboard panels and tabular data.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #F7931A;"></div>
+            <div class="swatch" style="background: #D4AF37;"></div>
+            <div class="swatch" style="background: #0D0D0D;"></div>
+            <div class="swatch" style="background: #1A1A1A;"></div>
+            <div class="swatch" style="background: #F5F5F0;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Fintech</span>
+            <span class="tag">Dashboard</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Digital Gold -->
+      <a href="digital-gold.html" class="card digital-gold">
+        <div class="card-preview">
+          <div class="card-preview-bg">DG</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Digital Gold</h2>
+          <p class="card-dna">DNA: H4-L5-G2-D3-C2-N4</p>
+          <p class="card-desc">Luxury editorial aesthetic with horological precision. Magazine-style layouts, elegant serif typography, and gold accents used with restraint.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #D4AF37;"></div>
+            <div class="swatch" style="background: #B8860B;"></div>
+            <div class="swatch" style="background: #0F0F0F;"></div>
+            <div class="swatch" style="background: #F5E6D3;"></div>
+            <div class="swatch" style="background: #FAF9F6;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Luxury</span>
+            <span class="tag">Editorial</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Chain Protocol -->
+      <a href="chain-protocol.html" class="card chain-protocol">
+        <div class="card-preview">
+          <div class="card-preview-bg">CP</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Chain Protocol</h2>
+          <p class="card-dna">DNA: H2-L8-G6-D7-C4-N5</p>
+          <p class="card-desc">Modern Web3 builder aesthetic with kinetic motion. Left sidebar navigation, bento grid layouts, and floating gradient orbs.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #5E6AD2;"></div>
+            <div class="swatch" style="background: #00D4FF;"></div>
+            <div class="swatch" style="background: #10B981;"></div>
+            <div class="swatch" style="background: #0A0A0F;"></div>
+            <div class="swatch" style="background: #9CA3AF;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Web3</span>
+            <span class="tag">Developer</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Golden Hour -->
+      <a href="golden-hour.html" class="card golden-hour">
+        <div class="card-preview">
+          <div class="card-preview-bg">GH</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Golden Hour</h2>
+          <p class="card-dna">DNA: H5-L4-G1-D8-C3-N4</p>
+          <p class="card-desc">Warm sunset tones with cinematic depth. Split header, single feature focus, and full-bleed detail pages with dramatic lighting.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #FFD700;"></div>
+            <div class="swatch" style="background: #FF8C00;"></div>
+            <div class="swatch" style="background: #1a1612;"></div>
+            <div class="swatch" style="background: #2a2218;"></div>
+            <div class="swatch" style="background: #F5E6D3;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Cinematic</span>
+            <span class="tag">Warm</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Sakura Protocol -->
+      <a href="sakura-protocol.html" class="card sakura-protocol">
+        <div class="card-preview">
+          <div class="card-preview-bg">SP</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Sakura Protocol</h2>
+          <p class="card-dna">DNA: H8-L7-G4-D6-C7-N3</p>
+          <p class="card-desc">Japanese-inspired dark theme with cherry blossom accents. Hidden navigation, vertical scroll story, and circular card elements.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #FFB7C5;"></div>
+            <div class="swatch" style="background: #98D8C8;"></div>
+            <div class="swatch" style="background: #1a0a14;"></div>
+            <div class="swatch" style="background: #2a1220;"></div>
+            <div class="swatch" style="background: #F5F5F0;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Japanese</span>
+            <span class="tag">Elegant</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Void Signal -->
+      <a href="void-signal.html" class="card void-signal">
+        <div class="card-preview">
+          <div class="card-preview-bg">VS</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Void Signal</h2>
+          <p class="card-dna">DNA: H6-L3-G8-D4-C4-N6</p>
+          <p class="card-desc">Terminal-inspired with maximum contrast. Bottom navigation, sidebar content, scattered grid, and interactive cursor effects.</p>
+          <div class="card-palette">
+            <div class="swatch" style="background: #00FF88;"></div>
+            <div class="swatch" style="background: #0a0a0a;"></div>
+            <div class="swatch" style="background: #111111;"></div>
+            <div class="swatch" style="background: #222222;"></div>
+            <div class="swatch" style="background: #E8E8E8;"></div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Terminal</span>
+            <span class="tag">Hacker</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      <p>Click any card to view the full preview. To implement a theme, run <code>/makeover implement [theme-name]</code></p>
+    </footer>
+  </div>
+</body>
+</html>

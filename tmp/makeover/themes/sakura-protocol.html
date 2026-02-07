@@ -1,0 +1,1515 @@
+<!--
+╔════════════════════════════════════════════════════════════════╗
+║  RADFI LAUNCHPAD — SAKURA PROTOCOL THEME PREVIEW               ║
+╠════════════════════════════════════════════════════════════════╣
+║  Theme: Sakura Protocol                                         ║
+║  DNA: H7-L4-G2-D12-C9-N2                                        ║
+║                                                                 ║
+║  References:                                                    ║
+║  - Muji functional simplicity                                   ║
+║  - Kengo Kuma architecture                                      ║
+║  - Japanese teahouse restraint                                  ║
+║                                                                 ║
+║  Palette:                                                       ║
+║  - Background: #FAF9F6 (warm paper)                             ║
+║  - Surface: #FEFEFE (pure white cards)                          ║
+║  - Border: #E8E4DE (soft gray)                                  ║
+║  - Text Primary: #1C1917 (warm black)                           ║
+║  - Text Secondary: #78716C (stone)                              ║
+║  - Accent: #E8A4B8 (sakura pink)                                ║
+║  - Success: #6B8E6B (moss green)                                ║
+║                                                                 ║
+║  Motion: N2 (Subtle micro-interactions)                         ║
+╚════════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadFi Launchpad — Sakura Protocol Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES
+       ═══════════════════════════════════════════════════════════ */
+    :root {
+      /* Palette: Sakura Protocol */
+      --bg: #FAF9F6;
+      --surface: #FEFEFE;
+      --border: #E8E4DE;
+      --text-primary: #1C1917;
+      --text-secondary: #78716C;
+      --accent: #E8A4B8;
+      --accent-hover: #D48A9E;
+      --success: #6B8E6B;
+      --error: #C75C5C;
+
+      /* Spacing Scale (base-8) */
+      --space-4: 4px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --space-48: 48px;
+      --space-64: 64px;
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Timing */
+      --ease-gentle: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TYPOGRAPHY
+       ═══════════════════════════════════════════════════════════ */
+    h1, h2, h3, h4 {
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 18px; }
+    h4 { font-size: 16px; }
+
+    p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    .caps {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       LAYOUT
+       ═══════════════════════════════════════════════════════════ */
+    .preview-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-48) var(--space-24);
+    }
+
+    .preview-header {
+      text-align: center;
+      margin-bottom: var(--space-64);
+      padding-bottom: var(--space-32);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-header h1 {
+      margin-bottom: var(--space-8);
+    }
+
+    .preview-header p {
+      font-size: 14px;
+    }
+
+    .section {
+      margin-bottom: var(--space-64);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-24);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       COLOR SWATCHES
+       ═══════════════════════════════════════════════════════════ */
+    .swatches {
+      display: flex;
+      gap: var(--space-16);
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .swatch-color {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .swatch-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       PAGE PREVIEWS
+       ═══════════════════════════════════════════════════════════ */
+    .page-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: var(--space-48);
+    }
+
+    .page-preview-header {
+      padding: var(--space-12) var(--space-16);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .page-preview-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .page-preview-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-left: var(--space-8);
+    }
+
+    .page-content {
+      padding: var(--space-48);
+      min-height: 400px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CENTERED STACK HEADER (H7)
+       ═══════════════════════════════════════════════════════════ */
+    .app-header {
+      text-align: center;
+      padding: var(--space-32) var(--space-24);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-logo {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-16);
+    }
+
+    .app-logo span {
+      color: var(--accent);
+    }
+
+    .app-nav {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-32);
+    }
+
+    .app-nav a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: var(--space-8) 0;
+      position: relative;
+      transition: color var(--duration-fast) var(--ease-gentle);
+    }
+
+    .app-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width var(--duration-normal) var(--ease-gentle);
+    }
+
+    .app-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .app-nav a:hover::after {
+      width: 100%;
+    }
+
+    .app-nav a.active {
+      color: var(--text-primary);
+    }
+
+    .app-nav a.active::after {
+      width: 100%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BUTTONS
+       ═══════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-12) var(--space-24);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-gentle);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(232, 164, 184, 0.08);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FORM ELEMENTS
+       ═══════════════════════════════════════════════════════════ */
+    .form-group {
+      margin-bottom: var(--space-24);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: var(--space-8);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: var(--space-4);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-12) var(--space-16);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color var(--duration-fast) var(--ease-gentle),
+                  box-shadow var(--duration-fast) var(--ease-gentle);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232, 164, 184, 0.15);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+
+    .form-input-mono {
+      font-family: var(--font-mono);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2378716C' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right var(--space-16) center;
+      padding-right: var(--space-48);
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      cursor: pointer;
+    }
+
+    .form-checkbox input {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    .form-checkbox span {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       INDEX CARD STYLE COMPONENTS (C9)
+       ═══════════════════════════════════════════════════════════ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--space-24);
+      transition: border-color var(--duration-fast) var(--ease-gentle),
+                  box-shadow var(--duration-fast) var(--ease-gentle);
+    }
+
+    .card:hover {
+      border-color: rgba(232, 164, 184, 0.5);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-16);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: var(--space-4);
+    }
+
+    .card-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .card-meta {
+      display: flex;
+      gap: var(--space-16);
+      margin-top: var(--space-16);
+      padding-top: var(--space-16);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TOKEN CARDS
+       ═══════════════════════════════════════════════════════════ */
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-16);
+    }
+
+    .token-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--space-24);
+      transition: all var(--duration-fast) var(--ease-gentle);
+    }
+
+    .token-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06);
+    }
+
+    .token-name {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .token-symbol {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-16);
+    }
+
+    .token-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+
+    .token-stat {
+      font-size: 12px;
+    }
+
+    .token-stat-label {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-4);
+    }
+
+    .token-stat-value {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .token-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: 12px;
+      color: var(--success);
+      margin-top: var(--space-16);
+    }
+
+    .token-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       LANDING PAGE
+       ═══════════════════════════════════════════════════════════ */
+    .landing-hero {
+      text-align: center;
+      padding: var(--space-64) var(--space-24);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .landing-hero h2 {
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: var(--space-16);
+      line-height: 1.3;
+    }
+
+    .landing-hero p {
+      font-size: 16px;
+      margin-bottom: var(--space-32);
+    }
+
+    .wallet-button {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-12);
+      padding: var(--space-16) var(--space-32);
+      background: var(--accent);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-gentle);
+    }
+
+    .wallet-button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .wallet-button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .landing-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-24);
+      margin-top: var(--space-48);
+      padding-top: var(--space-48);
+      border-top: 1px solid var(--border);
+    }
+
+    .landing-feature {
+      text-align: center;
+      padding: var(--space-24);
+    }
+
+    .landing-feature h4 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: var(--space-8);
+    }
+
+    .landing-feature p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       LAUNCH FORM
+       ═══════════════════════════════════════════════════════════ */
+    .form-container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .form-section {
+      margin-bottom: var(--space-32);
+    }
+
+    .form-section-title {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-16);
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-16);
+      background: var(--bg);
+      border-radius: 8px;
+    }
+
+    .toggle-label {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .toggle-switch {
+      width: 44px;
+      height: 24px;
+      background: var(--border);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background var(--duration-fast) var(--ease-gentle);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: var(--surface);
+      border-radius: 50%;
+      transition: transform var(--duration-fast) var(--ease-gentle);
+    }
+
+    .toggle-switch.active {
+      background: var(--accent);
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(20px);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       AIRDROP TOOL
+       ═══════════════════════════════════════════════════════════ */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: var(--space-48);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--duration-fast) var(--ease-gentle);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent);
+      background: rgba(232, 164, 184, 0.04);
+    }
+
+    .upload-zone-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--space-16);
+      stroke: var(--text-secondary);
+    }
+
+    .upload-zone h4 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: var(--space-8);
+    }
+
+    .upload-zone p {
+      font-size: 13px;
+    }
+
+    .recipient-list {
+      margin-top: var(--space-24);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .recipient-header {
+      display: grid;
+      grid-template-columns: 2fr 1fr 48px;
+      gap: var(--space-16);
+      padding: var(--space-12) var(--space-16);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .recipient-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 48px;
+      gap: var(--space-16);
+      padding: var(--space-12) var(--space-16);
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      align-items: center;
+    }
+
+    .recipient-address {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .recipient-amount {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .recipient-remove {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--duration-fast) var(--ease-gentle);
+    }
+
+    .recipient-remove:hover {
+      background: rgba(199, 92, 92, 0.1);
+      color: var(--error);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FLYWHEEL CONFIG
+       ═══════════════════════════════════════════════════════════ */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-24);
+    }
+
+    .config-card {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: var(--space-24);
+    }
+
+    .config-card h4 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: var(--space-16);
+    }
+
+    .slider-group {
+      margin-bottom: var(--space-24);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-8);
+    }
+
+    .slider-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .slider {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform var(--duration-fast) var(--ease-gentle);
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SUMMARY PANEL
+       ═══════════════════════════════════════════════════════════ */
+    .summary-panel {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: var(--space-24);
+      margin-top: var(--space-32);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--space-12) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-top: var(--space-16);
+      margin-top: var(--space-8);
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .summary-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .summary-value.total {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       EMPTY STATE
+       ═══════════════════════════════════════════════════════════ */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-64) var(--space-24);
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: var(--space-8);
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      margin-bottom: var(--space-24);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════ */
+    .app-footer {
+      text-align: center;
+      padding: var(--space-24);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ACCESSIBILITY
+       ═══════════════════════════════════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .form-row,
+      .config-grid,
+      .token-grid,
+      .landing-features {
+        grid-template-columns: 1fr;
+      }
+
+      .app-nav {
+        gap: var(--space-16);
+        flex-wrap: wrap;
+      }
+
+      .page-content {
+        padding: var(--space-24);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <!-- Preview Header -->
+    <header class="preview-header">
+      <h1>Sakura Protocol</h1>
+      <p>Japanese minimal theme for RadFi Launchpad — DNA: H7-L4-G2-D12-C9-N2</p>
+    </header>
+
+    <!-- Color Swatches -->
+    <section class="section">
+      <h3 class="section-title">Color Palette</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #FAF9F6;"></div>
+          <span class="swatch-label">Background</span>
+          <span class="swatch-hex">#FAF9F6</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #FEFEFE;"></div>
+          <span class="swatch-label">Surface</span>
+          <span class="swatch-hex">#FEFEFE</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #E8E4DE;"></div>
+          <span class="swatch-label">Border</span>
+          <span class="swatch-hex">#E8E4DE</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #1C1917;"></div>
+          <span class="swatch-label">Text Primary</span>
+          <span class="swatch-hex">#1C1917</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #78716C;"></div>
+          <span class="swatch-label">Text Secondary</span>
+          <span class="swatch-hex">#78716C</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #E8A4B8;"></div>
+          <span class="swatch-label">Accent</span>
+          <span class="swatch-hex">#E8A4B8</span>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #6B8E6B;"></div>
+          <span class="swatch-label">Success</span>
+          <span class="swatch-hex">#6B8E6B</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landing Page -->
+    <section class="section">
+      <h3 class="section-title">Landing Page</h3>
+      <div class="page-preview">
+        <div class="page-preview-header">
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-title">RadFi Launchpad — Connect Wallet</span>
+        </div>
+        <div class="page-content">
+          <header class="app-header">
+            <div class="app-logo">Rad<span>Fi</span></div>
+            <nav class="app-nav">
+              <a href="#" class="active">Launch</a>
+              <a href="#">Airdrop</a>
+              <a href="#">Flywheel</a>
+              <a href="#">Tokens</a>
+            </nav>
+          </header>
+          <div class="landing-hero">
+            <h2>Launch Bitcoin Runes with Precision</h2>
+            <p>Create and distribute rune tokens on Bitcoin. Simple setup, powerful flywheel mechanics, seamless airdrop tools.</p>
+            <button class="wallet-button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="6" width="18" height="13" rx="2"/>
+                <path d="M3 10h18"/>
+                <circle cx="15" cy="14" r="2"/>
+              </svg>
+              Connect Wallet
+            </button>
+            <div class="landing-features">
+              <div class="landing-feature">
+                <h4>Token Creation</h4>
+                <p>Define rune name, supply, and divisibility with full control</p>
+              </div>
+              <div class="landing-feature">
+                <h4>Batch Airdrop</h4>
+                <p>Distribute tokens to multiple addresses via CSV upload</p>
+              </div>
+              <div class="landing-feature">
+                <h4>Flywheel Mechanics</h4>
+                <p>Configure automated distribution and growth settings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launch Form -->
+    <section class="section">
+      <h3 class="section-title">Launch Tab — Token Creation Form</h3>
+      <div class="page-preview">
+        <div class="page-preview-header">
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-title">RadFi Launchpad — Launch</span>
+        </div>
+        <div class="page-content">
+          <header class="app-header">
+            <div class="app-logo">Rad<span>Fi</span></div>
+            <nav class="app-nav">
+              <a href="#" class="active">Launch</a>
+              <a href="#">Airdrop</a>
+              <a href="#">Flywheel</a>
+              <a href="#">Tokens</a>
+            </nav>
+          </header>
+          <div class="form-container" style="padding-top: var(--space-48);">
+            <div class="form-section">
+              <h4 class="form-section-title">Token Details</h4>
+              <div class="form-group">
+                <label class="form-label">Rune Name</label>
+                <input type="text" class="form-input form-input-mono" placeholder="SAKURA•PROTOCOL" />
+                <p class="form-hint">Use bullet separator (•) between words. 13+ characters.</p>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Symbol</label>
+                  <input type="text" class="form-input form-input-mono" placeholder="SKR" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Divisibility</label>
+                  <select class="form-input form-select">
+                    <option>0 (Whole units only)</option>
+                    <option>2 (0.01)</option>
+                    <option selected>8 (0.00000001)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Total Supply</label>
+                <input type="text" class="form-input form-input-mono" placeholder="21,000,000" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4 class="form-section-title">Configuration</h4>
+              <div class="toggle-group" style="margin-bottom: var(--space-16);">
+                <span class="toggle-label">Turbo Mode</span>
+                <div class="toggle-switch active"></div>
+              </div>
+              <div class="toggle-group">
+                <span class="toggle-label">Enable Flywheel</span>
+                <div class="toggle-switch"></div>
+              </div>
+            </div>
+
+            <div class="summary-panel">
+              <div class="summary-row">
+                <span class="summary-label">Network Fee (est.)</span>
+                <span class="summary-value">0.00012 BTC</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Protocol Fee</span>
+                <span class="summary-value">0.00005 BTC</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Total</span>
+                <span class="summary-value total">0.00017 BTC</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-24); display: flex; gap: var(--space-16);">
+              <button class="btn btn-primary" style="flex: 1;">Create Rune</button>
+              <button class="btn btn-secondary">Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Airdrop Tool -->
+    <section class="section">
+      <h3 class="section-title">Airdrop Tab — Batch Distribution</h3>
+      <div class="page-preview">
+        <div class="page-preview-header">
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-title">RadFi Launchpad — Airdrop</span>
+        </div>
+        <div class="page-content">
+          <header class="app-header">
+            <div class="app-logo">Rad<span>Fi</span></div>
+            <nav class="app-nav">
+              <a href="#">Launch</a>
+              <a href="#" class="active">Airdrop</a>
+              <a href="#">Flywheel</a>
+              <a href="#">Tokens</a>
+            </nav>
+          </header>
+          <div class="form-container" style="padding-top: var(--space-48); max-width: 560px;">
+            <div class="form-group">
+              <label class="form-label">Select Token</label>
+              <select class="form-input form-select form-input-mono">
+                <option>SAKURA•PROTOCOL (SKR)</option>
+                <option>BITCOIN•RUNE (BRN)</option>
+              </select>
+            </div>
+
+            <div class="upload-zone">
+              <svg class="upload-zone-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M28 8H12a4 4 0 00-4 4v24a4 4 0 004 4h24a4 4 0 004-4V20L28 8z"/>
+                <path d="M28 8v12h12"/>
+                <path d="M24 32v-8"/>
+                <path d="M20 28l4-4 4 4"/>
+              </svg>
+              <h4>Upload CSV File</h4>
+              <p>Drag and drop or click to browse. Format: address,amount</p>
+            </div>
+
+            <div class="recipient-list">
+              <div class="recipient-header">
+                <span>Recipient Address</span>
+                <span>Amount</span>
+                <span></span>
+              </div>
+              <div class="recipient-row">
+                <span class="recipient-address">bc1q...k4m8</span>
+                <span class="recipient-amount">1,000 SKR</span>
+                <button class="recipient-remove">×</button>
+              </div>
+              <div class="recipient-row">
+                <span class="recipient-address">bc1q...9f2x</span>
+                <span class="recipient-amount">2,500 SKR</span>
+                <button class="recipient-remove">×</button>
+              </div>
+              <div class="recipient-row">
+                <span class="recipient-address">bc1q...7h3p</span>
+                <span class="recipient-amount">500 SKR</span>
+                <button class="recipient-remove">×</button>
+              </div>
+            </div>
+
+            <div class="summary-panel">
+              <div class="summary-row">
+                <span class="summary-label">Recipients</span>
+                <span class="summary-value">3 addresses</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Total Distribution</span>
+                <span class="summary-value">4,000 SKR</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Network Fee (est.)</span>
+                <span class="summary-value total">0.00024 BTC</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-24);">
+              <button class="btn btn-primary" style="width: 100%;">Execute Airdrop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flywheel Config -->
+    <section class="section">
+      <h3 class="section-title">Flywheel Tab — Mechanism Configuration</h3>
+      <div class="page-preview">
+        <div class="page-preview-header">
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-title">RadFi Launchpad — Flywheel</span>
+        </div>
+        <div class="page-content">
+          <header class="app-header">
+            <div class="app-logo">Rad<span>Fi</span></div>
+            <nav class="app-nav">
+              <a href="#">Launch</a>
+              <a href="#">Airdrop</a>
+              <a href="#" class="active">Flywheel</a>
+              <a href="#">Tokens</a>
+            </nav>
+          </header>
+          <div class="form-container" style="padding-top: var(--space-48); max-width: 640px;">
+            <div class="form-group">
+              <label class="form-label">Select Token</label>
+              <select class="form-input form-select form-input-mono">
+                <option>SAKURA•PROTOCOL (SKR)</option>
+              </select>
+            </div>
+
+            <div class="config-grid">
+              <div class="config-card">
+                <h4>Distribution Settings</h4>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label">Holder Rewards</span>
+                    <span class="slider-value">5%</span>
+                  </div>
+                  <input type="range" class="slider" min="0" max="20" value="5" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label">Liquidity Pool</span>
+                    <span class="slider-value">3%</span>
+                  </div>
+                  <input type="range" class="slider" min="0" max="20" value="3" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label">Treasury</span>
+                    <span class="slider-value">2%</span>
+                  </div>
+                  <input type="range" class="slider" min="0" max="20" value="2" />
+                </div>
+              </div>
+
+              <div class="config-card">
+                <h4>Trigger Conditions</h4>
+                <div class="form-group" style="margin-bottom: var(--space-16);">
+                  <label class="form-label">Minimum Volume</label>
+                  <input type="text" class="form-input form-input-mono" placeholder="10,000 SKR" />
+                </div>
+                <div class="form-group" style="margin-bottom: var(--space-16);">
+                  <label class="form-label">Interval</label>
+                  <select class="form-input form-select">
+                    <option>Every 100 blocks</option>
+                    <option selected>Every 1,000 blocks</option>
+                    <option>Every 10,000 blocks</option>
+                  </select>
+                </div>
+                <div class="toggle-group">
+                  <span class="toggle-label">Auto-compound</span>
+                  <div class="toggle-switch active"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-32); display: flex; gap: var(--space-16);">
+              <button class="btn btn-primary" style="flex: 1;">Save Configuration</button>
+              <button class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokens List -->
+    <section class="section">
+      <h3 class="section-title">Tokens Tab — Launched Tokens</h3>
+      <div class="page-preview">
+        <div class="page-preview-header">
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-title">RadFi Launchpad — Tokens</span>
+        </div>
+        <div class="page-content">
+          <header class="app-header">
+            <div class="app-logo">Rad<span>Fi</span></div>
+            <nav class="app-nav">
+              <a href="#">Launch</a>
+              <a href="#">Airdrop</a>
+              <a href="#">Flywheel</a>
+              <a href="#" class="active">Tokens</a>
+            </nav>
+          </header>
+          <div style="padding-top: var(--space-48); max-width: 800px; margin: 0 auto;">
+            <div class="token-grid">
+              <div class="token-card">
+                <div class="token-name">SAKURA•PROTOCOL</div>
+                <div class="token-symbol">SKR</div>
+                <div class="token-stats">
+                  <div class="token-stat">
+                    <div class="token-stat-label">Supply</div>
+                    <div class="token-stat-value">21,000,000</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Holders</div>
+                    <div class="token-stat-value">1,247</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Divisibility</div>
+                    <div class="token-stat-value">8</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Flywheel</div>
+                    <div class="token-stat-value">Active</div>
+                  </div>
+                </div>
+                <div class="token-status">Live on Mainnet</div>
+              </div>
+
+              <div class="token-card">
+                <div class="token-name">BITCOIN•RUNE</div>
+                <div class="token-symbol">BRN</div>
+                <div class="token-stats">
+                  <div class="token-stat">
+                    <div class="token-stat-label">Supply</div>
+                    <div class="token-stat-value">100,000,000</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Holders</div>
+                    <div class="token-stat-value">892</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Divisibility</div>
+                    <div class="token-stat-value">2</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Flywheel</div>
+                    <div class="token-stat-value">Inactive</div>
+                  </div>
+                </div>
+                <div class="token-status">Live on Mainnet</div>
+              </div>
+
+              <div class="token-card">
+                <div class="token-name">MOSS•GREEN</div>
+                <div class="token-symbol">MSG</div>
+                <div class="token-stats">
+                  <div class="token-stat">
+                    <div class="token-stat-label">Supply</div>
+                    <div class="token-stat-value">50,000,000</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Holders</div>
+                    <div class="token-stat-value">456</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Divisibility</div>
+                    <div class="token-stat-value">8</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Flywheel</div>
+                    <div class="token-stat-value">Active</div>
+                  </div>
+                </div>
+                <div class="token-status">Live on Mainnet</div>
+              </div>
+
+              <div class="token-card">
+                <div class="token-name">PAPER•CRANE</div>
+                <div class="token-symbol">PCR</div>
+                <div class="token-stats">
+                  <div class="token-stat">
+                    <div class="token-stat-label">Supply</div>
+                    <div class="token-stat-value">1,000,000</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Holders</div>
+                    <div class="token-stat-value">78</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Divisibility</div>
+                    <div class="token-stat-value">0</div>
+                  </div>
+                  <div class="token-stat">
+                    <div class="token-stat-label">Flywheel</div>
+                    <div class="token-stat-value">Inactive</div>
+                  </div>
+                </div>
+                <div class="token-status">Live on Mainnet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State Example -->
+    <section class="section">
+      <h3 class="section-title">Empty State Example</h3>
+      <div class="page-preview">
+        <div class="page-preview-header">
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-dot"></span>
+          <span class="page-preview-title">RadFi Launchpad — Tokens (Empty)</span>
+        </div>
+        <div class="page-content">
+          <header class="app-header">
+            <div class="app-logo">Rad<span>Fi</span></div>
+            <nav class="app-nav">
+              <a href="#">Launch</a>
+              <a href="#">Airdrop</a>
+              <a href="#">Flywheel</a>
+              <a href="#" class="active">Tokens</a>
+            </nav>
+          </header>
+          <div class="empty-state">
+            <h3>No tokens launched yet</h3>
+            <p>Create your first rune token to get started with RadFi Launchpad.</p>
+            <button class="btn btn-primary">Launch Your First Token</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Component Examples -->
+    <section class="section">
+      <h3 class="section-title">Component Examples</h3>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-24);">
+        <div>
+          <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-16);">Buttons</h4>
+          <div style="display: flex; gap: var(--space-12); flex-wrap: wrap;">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-ghost">Ghost</button>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-16);">Form Input</h4>
+          <input type="text" class="form-input" placeholder="Enter value..." />
+        </div>
+        <div>
+          <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-16);">Toggle</h4>
+          <div style="display: flex; gap: var(--space-24);">
+            <div class="toggle-switch"></div>
+            <div class="toggle-switch active"></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size: 13px; color: var(--text-secondary); margin-bottom: var(--space-16);">Checkbox</h4>
+          <label class="form-checkbox">
+            <input type="checkbox" checked />
+            <span>Enable feature</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>RadFi Launchpad — Sakura Protocol Theme Preview</p>
+    </footer>
+  </div>
+
+  <script>
+    // Toggle switch interaction
+    document.querySelectorAll('.toggle-switch').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1622 @@
+<!--
+  THEME: Digital Gold
+  DNA: H4-L5-G2-D3-C2-N4
+  PALETTE: Sovereign Reserve
+
+  Components:
+    H4 - Floating header
+    L5 - Magazine spread layout
+    G2 - 3-column grid
+    D3 - Stacked detail panels
+    C2 - Portrait cards
+    N4 - Parallax motion system
+
+  Colors:
+    Pure Gold: #D4AF37
+    Champagne: #F5E6D3
+    Deep Ebony: #0F0F0F
+    Warm Charcoal: #1C1814
+    Antique Brass: #B8860B
+    Aged Ivory: #FAF9F6
+
+  References: Watchmaker's Bench, Swiss Banking, Old Money
+  Generated: 2026-01-24
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Gold - RadFi Launchpad Theme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       DIGITAL GOLD THEME - Sovereign Reserve Palette
+       DNA: H4-L5-G2-D3-C2-N4
+       ═══════════════════════════════════════════════════════════ */
+
+    :root {
+      /* Primary Palette */
+      --pure-gold: #D4AF37;
+      --champagne: #F5E6D3;
+      --deep-ebony: #0F0F0F;
+      --warm-charcoal: #1C1814;
+      --antique-brass: #B8860B;
+      --aged-ivory: #FAF9F6;
+
+      /* Functional Colors */
+      --text-primary: var(--aged-ivory);
+      --text-secondary: var(--champagne);
+      --text-muted: rgba(245, 230, 211, 0.6);
+      --surface-primary: var(--deep-ebony);
+      --surface-elevated: var(--warm-charcoal);
+      --accent-primary: var(--pure-gold);
+      --accent-secondary: var(--antique-brass);
+
+      /* Typography */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans Pro', -apple-system, sans-serif;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+
+      /* Motion (N4 Parallax) */
+      --ease-elegant: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --duration-base: 300ms;
+      --duration-slow: 500ms;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BASE STYLES
+       ═══════════════════════════════════════════════════════════ */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--surface-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Gold Shimmer Animation */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       COLOR PALETTE SECTION
+       ═══════════════════════════════════════════════════════════ */
+
+    .palette-showcase {
+      padding: var(--space-3xl) var(--space-xl);
+      background: var(--surface-elevated);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .palette-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0.02em;
+    }
+
+    .palette-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-md);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .palette-swatch {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: var(--space-sm);
+      transition: transform var(--duration-base) var(--ease-elegant),
+                  box-shadow var(--duration-base) var(--ease-elegant);
+      cursor: pointer;
+    }
+
+    .palette-swatch:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .swatch-pure-gold {
+      background: var(--pure-gold);
+      background-image: linear-gradient(
+        110deg,
+        var(--pure-gold) 0%,
+        #E5C158 25%,
+        var(--pure-gold) 50%,
+        #E5C158 75%,
+        var(--pure-gold) 100%
+      );
+      background-size: 200% 100%;
+      animation: goldShimmer 4s ease-in-out infinite;
+    }
+
+    .swatch-champagne { background: var(--champagne); }
+    .swatch-deep-ebony { background: var(--deep-ebony); border: 1px solid rgba(212, 175, 55, 0.2); }
+    .swatch-warm-charcoal { background: var(--warm-charcoal); border: 1px solid rgba(212, 175, 55, 0.15); }
+    .swatch-antique-brass { background: var(--antique-brass); }
+    .swatch-aged-ivory { background: var(--aged-ivory); }
+
+    .swatch-label {
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(15, 15, 15, 0.8);
+      color: var(--aged-ivory);
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .swatch-deep-ebony .swatch-label,
+    .swatch-warm-charcoal .swatch-label {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       H4 - FLOATING HEADER
+       ═══════════════════════════════════════════════════════════ */
+
+    .header {
+      position: fixed;
+      top: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      z-index: 1000;
+      background: rgba(28, 24, 20, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+      padding: var(--space-md) var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .header:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--pure-gold), var(--antique-brass));
+      border-radius: 8px;
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    .logo-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--deep-ebony);
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .auth-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--pure-gold);
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .wallet-button {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .wallet-button:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--pure-gold);
+      color: var(--pure-gold);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       L5 - MAGAZINE SPREAD LAYOUT
+       ═══════════════════════════════════════════════════════════ */
+
+    .main-content {
+      padding-top: 100px;
+      min-height: 100vh;
+    }
+
+    .page-section {
+      padding: var(--space-3xl) var(--space-xl);
+      max-width: 1400px;
+      margin: 0 auto;
+      animation: fadeInUp 0.6s var(--ease-elegant) forwards;
+      opacity: 0;
+    }
+
+    .page-section:nth-child(1) { animation-delay: 0.1s; }
+    .page-section:nth-child(2) { animation-delay: 0.2s; }
+    .page-section:nth-child(3) { animation-delay: 0.3s; }
+    .page-section:nth-child(4) { animation-delay: 0.4s; }
+    .page-section:nth-child(5) { animation-delay: 0.5s; }
+
+    .section-header {
+      margin-bottom: var(--space-2xl);
+      position: relative;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--pure-gold);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pure-gold), transparent);
+      margin-top: var(--space-md);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       WALLET CONNECT PAGE
+       ═══════════════════════════════════════════════════════════ */
+
+    .wallet-connect-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-3xl);
+      background: var(--surface-elevated);
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wallet-connect-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .wallet-icon-large {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--pure-gold), var(--antique-brass));
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-xl);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+      animation: subtleFloat 4s ease-in-out infinite;
+    }
+
+    .wallet-icon-large svg {
+      width: 48px;
+      height: 48px;
+      fill: var(--deep-ebony);
+    }
+
+    .wallet-connect-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+      letter-spacing: 0.02em;
+    }
+
+    .wallet-connect-subtitle {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .connect-button-primary {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: var(--space-md) var(--space-xl);
+      background: linear-gradient(135deg, var(--pure-gold), var(--antique-brass));
+      color: var(--deep-ebony);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all var(--duration-base) var(--ease-elegant);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .connect-button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+    }
+
+    .why-xverse {
+      text-align: left;
+      background: rgba(15, 15, 15, 0.5);
+      padding: var(--space-lg);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .why-xverse-title {
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--pure-gold);
+      margin-bottom: var(--space-md);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .why-xverse-list {
+      list-style: none;
+    }
+
+    .why-xverse-list li {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      padding: var(--space-sm) 0;
+      padding-left: var(--space-lg);
+      position: relative;
+    }
+
+    .why-xverse-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: var(--pure-gold);
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TAB NAVIGATION
+       ═══════════════════════════════════════════════════════════ */
+
+    .tab-navigation {
+      display: flex;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-elevated);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .tab-button {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-lg);
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .tab-button:hover {
+      color: var(--text-primary);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .tab-button.active {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--pure-gold);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       G2 - 3-COLUMN GRID & FORMS
+       ═══════════════════════════════════════════════════════════ */
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .form-card {
+      background: var(--surface-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 16px;
+      padding: var(--space-xl);
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .form-card:hover {
+      border-color: rgba(212, 175, 55, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-card-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .form-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-primary);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 8px;
+      color: var(--text-primary);
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--pure-gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    textarea.form-input {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Slider Styles */
+    .slider-container {
+      padding: var(--space-sm) 0;
+    }
+
+    .slider-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-primary);
+      border-radius: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .slider-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pure-gold), var(--antique-brass));
+      border-radius: 2px;
+      width: 60%;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      top: 50%;
+      left: 60%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      background: var(--pure-gold);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+      cursor: grab;
+    }
+
+    .slider-value {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--pure-gold);
+      text-align: right;
+      margin-top: var(--space-xs);
+    }
+
+    /* Fee Tier Selector */
+    .fee-tiers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .fee-tier {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-sm);
+      background: var(--surface-primary);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .fee-tier:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+      color: var(--text-secondary);
+    }
+
+    .fee-tier.active {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--pure-gold);
+      color: var(--pure-gold);
+    }
+
+    /* Submit Button */
+    .submit-button {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: var(--space-md);
+      background: linear-gradient(135deg, var(--pure-gold), var(--antique-brass));
+      color: var(--deep-ebony);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: var(--space-lg);
+      transition: all var(--duration-base) var(--ease-elegant);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       D3 - STACKED DETAIL PANELS (Airdrop Tool)
+       ═══════════════════════════════════════════════════════════ */
+
+    .stacked-panels {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .detail-panel {
+      background: var(--surface-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .detail-panel:hover {
+      border-color: rgba(212, 175, 55, 0.2);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg) var(--space-xl);
+      background: rgba(212, 175, 55, 0.03);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .panel-badge {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--pure-gold);
+      border-radius: 4px;
+    }
+
+    .panel-body {
+      padding: var(--space-xl);
+    }
+
+    .panel-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Progress Indicator */
+    .progress-container {
+      background: var(--surface-primary);
+      border-radius: 8px;
+      padding: var(--space-md);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: var(--space-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pure-gold), var(--antique-brass));
+      border-radius: 4px;
+      width: 65%;
+      transition: width var(--duration-slow) var(--ease-elegant);
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .progress-text strong {
+      color: var(--pure-gold);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       C2 - PORTRAIT CARDS (Flywheel Config)
+       ═══════════════════════════════════════════════════════════ */
+
+    .portrait-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .portrait-card {
+      background: var(--surface-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 16px;
+      padding: var(--space-xl);
+      text-align: center;
+      transition: all var(--duration-base) var(--ease-elegant);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pure-gold), var(--antique-brass));
+      transform: scaleX(0);
+      transition: transform var(--duration-base) var(--ease-elegant);
+    }
+
+    .portrait-card:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .portrait-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(212, 175, 55, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-md);
+    }
+
+    .card-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--pure-gold);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .card-value {
+      font-family: var(--font-body);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--pure-gold);
+      margin-bottom: var(--space-sm);
+    }
+
+    .card-slider {
+      margin-top: var(--space-md);
+    }
+
+    /* Toggle Switch */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg);
+      background: var(--surface-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 12px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .toggle-label {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .toggle-switch {
+      width: 52px;
+      height: 28px;
+      background: var(--surface-primary);
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background var(--duration-base) var(--ease-elegant);
+    }
+
+    .toggle-switch.active {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .toggle-switch.active .toggle-knob {
+      left: 28px;
+      background: var(--pure-gold);
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-xl);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .comparison-table th {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      background: rgba(212, 175, 55, 0.03);
+    }
+
+    .comparison-table td {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(212, 175, 55, 0.03);
+    }
+
+    .table-highlight {
+      color: var(--pure-gold);
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CONSOLE OUTPUT
+       ═══════════════════════════════════════════════════════════ */
+
+    .console-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface-elevated);
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      z-index: 900;
+      transition: all var(--duration-base) var(--ease-elegant);
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-lg);
+      background: rgba(212, 175, 55, 0.03);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      cursor: pointer;
+    }
+
+    .console-title {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .console-title::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--pure-gold);
+      border-radius: 50%;
+      animation: subtleFloat 2s ease-in-out infinite;
+    }
+
+    .console-toggle {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color var(--duration-base) var(--ease-elegant);
+    }
+
+    .console-toggle:hover {
+      color: var(--pure-gold);
+    }
+
+    .console-body {
+      height: 150px;
+      overflow-y: auto;
+      padding: var(--space-md) var(--space-lg);
+      font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+
+    .console-line {
+      display: flex;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+    }
+
+    .console-timestamp {
+      color: var(--text-muted);
+      min-width: 100px;
+    }
+
+    .console-message {
+      color: var(--text-secondary);
+    }
+
+    .console-message.success {
+      color: var(--pure-gold);
+    }
+
+    .console-message.warning {
+      color: var(--antique-brass);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       N4 - PARALLAX MOTION SYSTEM
+       ═══════════════════════════════════════════════════════════ */
+
+    .parallax-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .parallax-layer-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(
+        ellipse at 30% 20%,
+        rgba(212, 175, 55, 0.04) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 70% 80%,
+        rgba(184, 134, 11, 0.03) 0%,
+        transparent 50%
+      );
+      transform: translateY(calc(var(--scroll-y, 0) * -0.3px));
+      pointer-events: none;
+    }
+
+    .parallax-layer-front {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Fade reveal on scroll */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s var(--ease-elegant),
+                  transform 0.6s var(--ease-elegant);
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE ADJUSTMENTS
+       ═══════════════════════════════════════════════════════════ */
+
+    @media (max-width: 1200px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portrait-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        left: var(--space-sm);
+        right: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+      }
+
+      .form-grid,
+      .portrait-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+      }
+
+      .panel-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tab-navigation {
+        flex-wrap: wrap;
+      }
+
+      .fee-tiers {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════════════════
+       COLOR PALETTE SHOWCASE
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="palette-showcase">
+    <h2 class="palette-title">Sovereign Reserve</h2>
+    <p class="palette-subtitle">Color Palette</p>
+    <div class="palette-grid">
+      <div class="palette-swatch swatch-pure-gold">
+        <span class="swatch-label">#D4AF37</span>
+      </div>
+      <div class="palette-swatch swatch-champagne">
+        <span class="swatch-label">#F5E6D3</span>
+      </div>
+      <div class="palette-swatch swatch-deep-ebony">
+        <span class="swatch-label">#0F0F0F</span>
+      </div>
+      <div class="palette-swatch swatch-warm-charcoal">
+        <span class="swatch-label">#1C1814</span>
+      </div>
+      <div class="palette-swatch swatch-antique-brass">
+        <span class="swatch-label">#B8860B</span>
+      </div>
+      <div class="palette-swatch swatch-aged-ivory">
+        <span class="swatch-label">#FAF9F6</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       H4 - FLOATING HEADER
+       ═══════════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 3L4 14h7l-2 7 9-11h-7l2-7z"/></svg>
+      </div>
+      <span class="logo-text">RadFi Launchpad <span>by YEN</span></span>
+    </div>
+    <div class="header-actions">
+      <span class="auth-badge">Authenticated</span>
+      <button class="wallet-button">bc1q...x7f4</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════════════════════ -->
+  <main class="main-content parallax-container">
+    <div class="parallax-layer-back"></div>
+    <div class="parallax-layer-front">
+
+      <!-- WALLET CONNECT PAGE -->
+      <section class="page-section">
+        <div class="section-header">
+          <span class="section-label">Authentication</span>
+          <h2 class="section-title">Wallet Connection</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="wallet-connect-page">
+          <div class="wallet-icon-large">
+            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <h3 class="wallet-connect-title">Connect Your Wallet</h3>
+          <p class="wallet-connect-subtitle">Connect your Xverse wallet to launch tokens on RadFi</p>
+          <button class="connect-button-primary">Connect Xverse Wallet</button>
+
+          <div class="why-xverse">
+            <h4 class="why-xverse-title">Why Xverse?</h4>
+            <ul class="why-xverse-list">
+              <li>Native Bitcoin and Runes support</li>
+              <li>Secure key management</li>
+              <li>Seamless RadFi integration</li>
+              <li>Multi-account support</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB NAVIGATION + CREATE TOKEN -->
+      <section class="page-section">
+        <div class="section-header">
+          <span class="section-label">Token Creation</span>
+          <h2 class="section-title">Launch Your Token</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <nav class="tab-navigation">
+          <button class="tab-button active">Create Token</button>
+          <button class="tab-button">Airdrop Tool</button>
+          <button class="tab-button">Flywheel</button>
+          <button class="tab-button">My Tokens</button>
+        </nav>
+
+        <div class="form-grid">
+          <div class="form-card">
+            <h4 class="form-card-title">Token Details</h4>
+            <div class="form-group">
+              <label class="form-label">Token Name</label>
+              <input type="text" class="form-input" placeholder="e.g., Sovereign Gold">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Symbol</label>
+              <input type="text" class="form-input" placeholder="e.g., SVGN">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Supply</label>
+              <input type="text" class="form-input" placeholder="e.g., 1,000,000,000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Decimals</label>
+              <input type="text" class="form-input" placeholder="e.g., 8">
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h4 class="form-card-title">Liquidity Configuration</h4>
+            <div class="form-group">
+              <label class="form-label">LP Allocation</label>
+              <div class="slider-container">
+                <div class="slider-track">
+                  <div class="slider-fill"></div>
+                  <div class="slider-thumb"></div>
+                </div>
+                <div class="slider-value">60%</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fee Tier</label>
+              <div class="fee-tiers">
+                <div class="fee-tier">0.05%</div>
+                <div class="fee-tier active">0.30%</div>
+                <div class="fee-tier">0.50%</div>
+                <div class="fee-tier">1.00%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h4 class="form-card-title">Social Links</h4>
+            <div class="form-group">
+              <label class="form-label">Twitter / X</label>
+              <input type="text" class="form-input" placeholder="https://x.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telegram</label>
+              <input type="text" class="form-input" placeholder="https://t.me/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Website</label>
+              <input type="text" class="form-input" placeholder="https://...">
+            </div>
+            <button class="submit-button">Launch Token</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AIRDROP TOOL -->
+      <section class="page-section">
+        <div class="section-header">
+          <span class="section-label">Distribution</span>
+          <h2 class="section-title">Airdrop Tool</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="stacked-panels">
+          <div class="detail-panel">
+            <div class="panel-header">
+              <h4 class="panel-title">Airdrop Configuration</h4>
+              <span class="panel-badge">Step 1</span>
+            </div>
+            <div class="panel-body">
+              <div class="panel-row">
+                <div class="form-group">
+                  <label class="form-label">Rune ID</label>
+                  <input type="text" class="form-input" placeholder="e.g., 840000:1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Decimals</label>
+                  <input type="text" class="form-input" placeholder="8">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Uniform Amount</label>
+                  <input type="text" class="form-input" placeholder="1000">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Action</label>
+                  <button class="submit-button" style="margin-top: 0; padding: 0.6rem;">Parse Recipients</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Recipient Addresses</label>
+                <textarea class="form-input" placeholder="Enter addresses, one per line...
+bc1q...
+bc1p...
+bc1q..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-panel">
+            <div class="panel-header">
+              <h4 class="panel-title">Distribution Progress</h4>
+              <span class="panel-badge">Step 2</span>
+            </div>
+            <div class="panel-body">
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                  <span>Processing recipients...</span>
+                  <span><strong>65%</strong> complete</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLYWHEEL CONFIG -->
+      <section class="page-section">
+        <div class="section-header">
+          <span class="section-label">Mechanics</span>
+          <h2 class="section-title">Flywheel Configuration</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="toggle-container">
+          <span class="toggle-label">Enable Flywheel Mechanics</span>
+          <div class="toggle-switch active">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+
+        <div class="form-card" style="margin-bottom: var(--space-lg);">
+          <h4 class="form-card-title">Fee Rate</h4>
+          <div class="slider-container">
+            <div class="slider-track">
+              <div class="slider-fill" style="width: 25%;"></div>
+              <div class="slider-thumb" style="left: 25%;"></div>
+            </div>
+            <div class="slider-value">2.5%</div>
+          </div>
+        </div>
+
+        <div class="portrait-cards">
+          <div class="portrait-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <h5 class="card-title">LP Rewards</h5>
+            <div class="card-value">40%</div>
+            <div class="card-slider">
+              <div class="slider-track">
+                <div class="slider-fill" style="width: 40%;"></div>
+                <div class="slider-thumb" style="left: 40%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1z"/></svg>
+            </div>
+            <h5 class="card-title">Buybacks</h5>
+            <div class="card-value">25%</div>
+            <div class="card-slider">
+              <div class="slider-track">
+                <div class="slider-fill" style="width: 25%;"></div>
+                <div class="slider-thumb" style="left: 25%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </div>
+            <h5 class="card-title">Treasury</h5>
+            <div class="card-value">20%</div>
+            <div class="card-slider">
+              <div class="slider-track">
+                <div class="slider-fill" style="width: 20%;"></div>
+                <div class="slider-thumb" style="left: 20%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <h5 class="card-title">Holder Airdrops</h5>
+            <div class="card-value">15%</div>
+            <div class="card-slider">
+              <div class="slider-track">
+                <div class="slider-fill" style="width: 15%;"></div>
+                <div class="slider-thumb" style="left: 15%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Allocation</th>
+              <th>Percentage</th>
+              <th>Per 1,000 Tokens</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LP Rewards</td>
+              <td class="table-highlight">40%</td>
+              <td>400 tokens</td>
+              <td>Active</td>
+            </tr>
+            <tr>
+              <td>Buybacks</td>
+              <td class="table-highlight">25%</td>
+              <td>250 tokens</td>
+              <td>Active</td>
+            </tr>
+            <tr>
+              <td>Treasury</td>
+              <td class="table-highlight">20%</td>
+              <td>200 tokens</td>
+              <td>Active</td>
+            </tr>
+            <tr>
+              <td>Holder Airdrops</td>
+              <td class="table-highlight">15%</td>
+              <td>150 tokens</td>
+              <td>Active</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONSOLE OUTPUT
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="console-container">
+    <div class="console-header">
+      <span class="console-title">Console Output</span>
+      <button class="console-toggle">Collapse</button>
+    </div>
+    <div class="console-body">
+      <div class="console-line">
+        <span class="console-timestamp">[14:32:01]</span>
+        <span class="console-message">Initializing RadFi Launchpad...</span>
+      </div>
+      <div class="console-line">
+        <span class="console-timestamp">[14:32:02]</span>
+        <span class="console-message success">Wallet connected: bc1q...x7f4</span>
+      </div>
+      <div class="console-line">
+        <span class="console-timestamp">[14:32:03]</span>
+        <span class="console-message">Fetching token balances...</span>
+      </div>
+      <div class="console-line">
+        <span class="console-timestamp">[14:32:04]</span>
+        <span class="console-message success">Found 3 Rune tokens in wallet</span>
+      </div>
+      <div class="console-line">
+        <span class="console-timestamp">[14:32:05]</span>
+        <span class="console-message warning">Fee rate elevated: 25 sat/vB recommended</span>
+      </div>
+      <div class="console-line">
+        <span class="console-timestamp">[14:32:06]</span>
+        <span class="console-message success">Ready to launch tokens</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PARALLAX & ANIMATION SCRIPTS
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    // N4 Parallax Motion System
+    document.addEventListener('DOMContentLoaded', () => {
+      const parallaxBack = document.querySelector('.parallax-layer-back');
+
+      // Parallax scroll effect
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        document.documentElement.style.setProperty('--scroll-y', scrollY);
+
+        if (parallaxBack) {
+          parallaxBack.style.transform = `translateY(${scrollY * 0.15}px)`;
+        }
+      });
+
+      // Reveal on scroll
+      const revealElements = document.querySelectorAll('.reveal-on-scroll');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revealElements.forEach(el => observer.observe(el));
+
+      // Tab navigation
+      const tabs = document.querySelectorAll('.tab-button');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+        });
+      });
+
+      // Fee tier selection
+      const feeTiers = document.querySelectorAll('.fee-tier');
+      feeTiers.forEach(tier => {
+        tier.addEventListener('click', () => {
+          feeTiers.forEach(t => t.classList.remove('active'));
+          tier.classList.add('active');
+        });
+      });
+
+      // Toggle switch
+      const toggleSwitch = document.querySelector('.toggle-switch');
+      if (toggleSwitch) {
+        toggleSwitch.addEventListener('click', () => {
+          toggleSwitch.classList.toggle('active');
+        });
+      }
+
+      // Console collapse
+      const consoleToggle = document.querySelector('.console-toggle');
+      const consoleBody = document.querySelector('.console-body');
+      if (consoleToggle && consoleBody) {
+        consoleToggle.addEventListener('click', () => {
+          if (consoleBody.style.display === 'none') {
+            consoleBody.style.display = 'block';
+            consoleToggle.textContent = 'Collapse';
+          } else {
+            consoleBody.style.display = 'none';
+            consoleToggle.textContent = 'Expand';
+          }
+        });
+      }
+
+      // Gold shimmer on hover for buttons
+      const goldButtons = document.querySelectorAll('.submit-button, .connect-button-primary');
+      goldButtons.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+          btn.style.backgroundSize = '200% 100%';
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.backgroundSize = '100% 100%';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

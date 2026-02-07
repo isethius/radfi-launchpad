@@ -1,0 +1,608 @@
+/* ===== FONT IMPORTS (must be first) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/**
+ * Miami Vice Theme - Extracted from RadLabs
+ * 
+ * Casino-style theme with neon colors, glassmorphism, and matrix-green accents.
+ */
+
+:root {
+  /* ===== MIAMI VICE PALETTE ===== */
+  --miami-pink: #ff2d92;
+  --miami-cyan: #00d4ff;
+  --miami-purple: #9945ff;
+  --miami-orange: #ff6b35;
+
+  /* Matrix Numbers */
+  --matrix-green: #00ff41;
+  --matrix-dim: #00cc33;
+
+  /* Status Colors */
+  --green: #00ff88;
+  --red: #ff4757;
+  --yellow: #ffd93d;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(20, 20, 35, 0.8);
+  --card-border: rgba(255, 255, 255, 0.06);
+
+  /* Base Colors - Override existing */
+  --bg-primary: #0a0a12;
+  --bg-secondary: #0f0f1a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  /* Accent - Use Miami Cyan by default, can switch to pink */
+  --accent: var(--miami-cyan);
+  --accent-hover: var(--miami-pink);
+}
+
+/* ===== BACKGROUND EFFECTS ===== */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+}
+
+.casino-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(255, 45, 146, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(153, 69, 255, 0.05) 0%, transparent 70%),
+    var(--bg-primary);
+  z-index: -2;
+  pointer-events: none;
+}
+
+.casino-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===== GLASSMORPHISM CARDS ===== */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+}
+
+.glass-card-neon {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(var(--card-bg), var(--card-bg)),
+    linear-gradient(135deg, var(--miami-pink), var(--miami-cyan));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ===== NEON BUTTONS ===== */
+.btn-neon {
+  font-family: inherit;
+  background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  color: white;
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(135deg, #1a1a1a, #2d2d2d),
+    linear-gradient(135deg, var(--miami-pink), var(--miami-cyan));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-neon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 45, 146, 0.3);
+}
+
+.btn-neon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-green {
+  background-image:
+    linear-gradient(135deg, #1a1a1a, #2d2d2d),
+    linear-gradient(135deg, var(--green), var(--miami-cyan));
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.2);
+}
+
+.btn-green:hover {
+  box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+}
+
+/* ===== MATRIX-STYLE NUMBERS ===== */
+.matrix-number {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: var(--matrix-green);
+  text-shadow: 0 0 10px var(--matrix-green);
+}
+
+.matrix-number-dim {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: var(--matrix-dim);
+}
+
+.price-big {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--matrix-green);
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+/* ===== STATUS BADGES ===== */
+.badge-high {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-running {
+  background: rgba(0, 255, 136, 0.2);
+  color: var(--green);
+}
+
+.badge-stopped {
+  background: rgba(255, 71, 87, 0.2);
+  color: var(--red);
+}
+
+.badge-pending {
+  background: rgba(255, 217, 61, 0.2);
+  color: var(--yellow);
+}
+
+/* ===== INPUT GROUPS ===== */
+.input-casino {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.input-casino input {
+  background: transparent;
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  color: var(--matrix-green);
+  outline: none;
+  width: 100%;
+}
+
+.input-casino input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-casino:focus-within {
+  border-color: var(--miami-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.1);
+}
+
+/* ===== QUICK AMOUNT BUTTONS ===== */
+.quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.quick-btn {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-btn:hover {
+  background: var(--green);
+  color: var(--bg-primary);
+}
+
+/* ===== SWAP ARROW ===== */
+.swap-arrow-btn {
+  background: var(--card-bg);
+  border: 2px solid var(--miami-cyan);
+  color: var(--miami-cyan);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swap-arrow-btn:hover {
+  background: var(--miami-cyan);
+  color: var(--bg-primary);
+  transform: rotate(180deg);
+}
+
+/* ===== JACKPOT BANNER ===== */
+.jackpot-banner {
+  background: linear-gradient(90deg, rgba(255, 45, 146, 0.1), rgba(0, 212, 255, 0.1), rgba(153, 69, 255, 0.1));
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0.6rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.85rem;
+}
+
+.slot-digit {
+  background: rgba(0, 255, 65, 0.1);
+  border: 1px solid var(--matrix-green);
+  color: var(--matrix-green);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  min-width: 28px;
+  text-align: center;
+  text-shadow: 0 0 10px var(--matrix-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
+/* ===== TABS ===== */
+.tabs-casino {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--card-bg);
+  padding: 0.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+}
+
+.tab-casino {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.tab-casino:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-casino.active {
+  color: var(--text-primary);
+  background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(135deg, #1a1a1a, #2d2d2d),
+    linear-gradient(135deg, var(--miami-pink), var(--miami-cyan));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ===== BUY/SELL TOGGLE ===== */
+.trade-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 0.25rem;
+}
+
+.trade-tab {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.trade-tab.buy.active {
+  background: var(--green);
+  color: var(--bg-primary);
+}
+
+.trade-tab.sell.active {
+  background: var(--red);
+  color: white;
+}
+
+/* ===== CHART VIDEO BACKGROUND ===== */
+.chart-container {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+}
+
+.chart-video-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chart-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.mute-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--miami-cyan);
+  color: var(--miami-cyan);
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.mute-btn:hover {
+  background: rgba(0, 212, 255, 0.2);
+  transform: scale(1.1);
+}
+
+/* ===== PULSE ANIMATION ===== */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* ===== GLOW EFFECTS ===== */
+@keyframes glow-green {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--green), 0 0 10px var(--green);
+  }
+
+  50% {
+    box-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
+  }
+}
+
+@keyframes glow-pink {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--miami-pink), 0 0 10px var(--miami-pink);
+  }
+
+  50% {
+    box-shadow: 0 0 10px var(--miami-pink), 0 0 20px var(--miami-pink);
+  }
+}
+
+.glow-green {
+  animation: glow-green 2s infinite;
+}
+
+.glow-pink {
+  animation: glow-pink 2s infinite;
+}
+
+/* ===== CHANGE INDICATORS ===== */
+.change-up {
+  color: var(--green);
+}
+
+.change-down {
+  color: var(--red);
+}
+
+/* ===== TOKEN SELECT ===== */
+.token-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.token-select:hover {
+  border-color: var(--miami-cyan);
+}
+
+.token-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--miami-orange), var(--miami-pink));
+}
+
+/* ===== TIMEFRAME BUTTONS ===== */
+.tf-btn {
+  font-family: 'JetBrains Mono', monospace;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tf-btn:hover,
+.tf-btn.active {
+  background: var(--miami-cyan);
+  border-color: var(--miami-cyan);
+  color: var(--bg-primary);
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--miami-pink), var(--miami-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== NEON RANGE SLIDER ===== */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: var(--miami-cyan);
+  cursor: pointer;
+  margin-top: -8px;
+  box-shadow: 0 0 10px var(--miami-cyan);
+  border: 2px solid white;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+input[type=range]:focus {
+  outline: none;
+}
+
+/* ===== NEON CHECKBOX ===== */
+input[type=checkbox] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--miami-cyan);
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  cursor: pointer;
+}
+
+input[type=checkbox]::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--miami-pink);
+  transform-origin: center;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type=checkbox]:checked::before {
+  transform: scale(1);
+}
+
+input[type=checkbox]:checked {
+  box-shadow: 0 0 8px var(--miami-cyan);
+}
+
+/* ===== UTILITIES ===== */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.quick-amounts {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trade-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+  width: fit-content;
+}

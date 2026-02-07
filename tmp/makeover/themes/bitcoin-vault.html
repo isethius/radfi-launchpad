@@ -1,0 +1,1717 @@
+<!--
+  Theme Proposal: Bitcoin Vault
+  DNA: H1-L6-G5-D1-C1-N3
+  Components: Top bar | Dashboard panels | Table/rows | 50/50 | Square cards | Responsive motion
+
+  Palette: "Satoshi's Reserve"
+  - Bitcoin Orange: #F7931A
+  - Deep Obsidian: #0D0D0D
+  - Charcoal: #1A1A1A
+  - Warm Gray: #8B8680
+  - Gold Highlight: #D4AF37
+  - Ivory Text: #F5F5F0
+
+  References: Stripe dashboard, Mercury fintech interface, Bitcoin Core branding
+  Motion: N3 - Fade-up reveals, subtle lift on hover, 200ms transitions
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Vault - RadFi Launchpad Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS RESET & BASE STYLES
+       ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Satoshi's Reserve Palette */
+      --bitcoin-orange: #F7931A;
+      --deep-obsidian: #0D0D0D;
+      --charcoal: #1A1A1A;
+      --warm-gray: #8B8680;
+      --gold-highlight: #D4AF37;
+      --ivory-text: #F5F5F0;
+
+      /* Semantic Colors */
+      --bg-primary: var(--deep-obsidian);
+      --bg-secondary: var(--charcoal);
+      --bg-elevated: #222222;
+      --text-primary: var(--ivory-text);
+      --text-secondary: var(--warm-gray);
+      --accent: var(--bitcoin-orange);
+      --accent-hover: #FF9F2E;
+      --gold: var(--gold-highlight);
+      --border-color: #2A2A2A;
+      --success: #4ADE80;
+      --warning: var(--bitcoin-orange);
+      --error: #F87171;
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+
+      /* Border Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-base: 200ms ease;
+      --transition-slow: 300ms ease;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+       ============================================ */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    h1 { font-size: 2rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1rem; }
+
+    p {
+      color: var(--text-secondary);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      position: relative;
+      transition: color var(--transition-base);
+    }
+
+    a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent);
+      transition: width var(--transition-base);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    a:hover::after {
+      width: 100%;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .fade-up-delay-1 { animation-delay: 0.1s; }
+    .fade-up-delay-2 { animation-delay: 0.2s; }
+    .fade-up-delay-3 { animation-delay: 0.3s; }
+    .fade-up-delay-4 { animation-delay: 0.4s; }
+
+    /* ============================================
+       LAYOUT COMPONENTS
+       ============================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .dashboard-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .dashboard-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      border-color: var(--accent);
+    }
+
+    .card-square {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ============================================
+       HEADER (H1 - Top Bar)
+       ============================================ */
+    .header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: var(--space-md) var(--space-lg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--text-primary);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--bitcoin-orange), var(--gold-highlight));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 20px;
+      height: 20px;
+      color: var(--deep-obsidian);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .auth-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      color: var(--success);
+    }
+
+    .auth-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    .wallet-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .wallet-btn:hover {
+      border-color: var(--accent);
+      background: rgba(247, 147, 26, 0.1);
+    }
+
+    .wallet-btn svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    /* ============================================
+       TAB NAVIGATION
+       ============================================ */
+    .tab-nav {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 var(--space-lg);
+    }
+
+    .tab-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition-base);
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--space-lg);
+      right: var(--space-lg);
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--transition-base);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--bitcoin-orange), #E8850F);
+      color: var(--deep-obsidian);
+      box-shadow: 0 4px 12px rgba(247, 147, 26, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(247, 147, 26, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(247, 147, 26, 0.1);
+    }
+
+    .btn-lg {
+      padding: var(--space-md) var(--space-xl);
+      font-size: 1rem;
+    }
+
+    .btn-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ============================================
+       FORM ELEMENTS
+       ============================================ */
+    .form-group {
+      margin-bottom: var(--space-lg);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(247, 147, 26, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--warm-gray);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+      font-family: var(--font-mono);
+    }
+
+    .form-hint {
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Slider */
+    .slider-container {
+      padding: var(--space-sm) 0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+
+    .slider-value {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .slider {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-primary);
+      border-radius: 3px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, var(--bitcoin-orange), var(--gold-highlight));
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(247, 147, 26, 0.4);
+      transition: transform var(--transition-fast);
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Toggle */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: var(--bg-primary);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background var(--transition-base);
+    }
+
+    .toggle.active {
+      background: var(--bitcoin-orange);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: var(--ivory-text);
+      border-radius: 50%;
+      transition: transform var(--transition-base);
+    }
+
+    .toggle.active::after {
+      transform: translateX(22px);
+    }
+
+    /* ============================================
+       TABLE STYLES (G5)
+       ============================================ */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table th {
+      background: var(--bg-elevated);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table tbody tr {
+      transition: background var(--transition-fast);
+    }
+
+    .table tbody tr:hover {
+      background: rgba(247, 147, 26, 0.05);
+    }
+
+    .table-value {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
+    .table-value.positive {
+      color: var(--success);
+    }
+
+    .table-value.accent {
+      color: var(--accent);
+    }
+
+    /* ============================================
+       CONSOLE OUTPUT
+       ============================================ */
+    .console {
+      background: var(--deep-obsidian);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .console-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .console-title svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .console-toggle {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: transform var(--transition-base);
+    }
+
+    .console.expanded .console-toggle {
+      transform: rotate(180deg);
+    }
+
+    .console-body {
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .console-line {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .console-timestamp {
+      color: var(--warm-gray);
+      flex-shrink: 0;
+    }
+
+    .console-message {
+      color: var(--text-primary);
+    }
+
+    .console-message.success {
+      color: var(--success);
+    }
+
+    .console-message.warning {
+      color: var(--warning);
+    }
+
+    .console-message.error {
+      color: var(--error);
+    }
+
+    /* ============================================
+       PAGE: WALLET CONNECT
+       ============================================ */
+    .wallet-connect-page {
+      min-height: calc(100vh - 65px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2xl);
+    }
+
+    .wallet-connect-card {
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .wallet-icon-large {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-lg);
+      background: linear-gradient(135deg, var(--bitcoin-orange), var(--gold-highlight));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wallet-icon-large svg {
+      width: 40px;
+      height: 40px;
+      color: var(--deep-obsidian);
+    }
+
+    .wallet-connect-card h1 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .wallet-connect-card p {
+      margin-bottom: var(--space-xl);
+    }
+
+    .wallet-connect-card .btn {
+      width: 100%;
+      margin-bottom: var(--space-xl);
+    }
+
+    .why-xverse {
+      text-align: left;
+      padding: var(--space-lg);
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+    }
+
+    .why-xverse h4 {
+      margin-bottom: var(--space-md);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .why-xverse ul {
+      list-style: none;
+    }
+
+    .why-xverse li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .why-xverse li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      margin-top: 6px;
+      background: var(--bitcoin-orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       PAGE: CREATE TOKEN
+       ============================================ */
+    .create-token-page {
+      padding: var(--space-xl) 0;
+    }
+
+    .page-header {
+      margin-bottom: var(--space-xl);
+    }
+
+    .page-header h1 {
+      margin-bottom: var(--space-xs);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .form-section {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .form-section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .fee-tier-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .fee-tier-option {
+      padding: var(--space-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .fee-tier-option:hover {
+      border-color: var(--accent);
+    }
+
+    .fee-tier-option.selected {
+      border-color: var(--accent);
+      background: rgba(247, 147, 26, 0.1);
+    }
+
+    .fee-tier-option .tier-value {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .fee-tier-option .tier-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .social-input-group {
+      position: relative;
+    }
+
+    .social-input-group svg {
+      position: absolute;
+      left: var(--space-sm);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+    }
+
+    .social-input-group input {
+      padding-left: var(--space-xl);
+    }
+
+    /* ============================================
+       PAGE: AIRDROP TOOL
+       ============================================ */
+    .airdrop-page {
+      padding: var(--space-xl) 0;
+    }
+
+    .progress-container {
+      margin-top: var(--space-lg);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-primary);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: var(--space-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bitcoin-orange), var(--gold-highlight));
+      border-radius: 4px;
+      width: 65%;
+      transition: width var(--transition-slow);
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+
+    .progress-stats span {
+      color: var(--text-secondary);
+    }
+
+    .progress-stats strong {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================
+       PAGE: FLYWHEEL CONFIG
+       ============================================ */
+    .flywheel-page {
+      padding: var(--space-xl) 0;
+    }
+
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .allocation-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+    }
+
+    .allocation-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+
+    .allocation-label {
+      font-weight: 500;
+    }
+
+    .allocation-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .comparison-section {
+      margin-top: var(--space-xl);
+    }
+
+    /* ============================================
+       PAGE: MY TOKENS
+       ============================================ */
+    .my-tokens-page {
+      padding: var(--space-xl) 0;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .token-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      transition: all var(--transition-base);
+    }
+
+    .token-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(247, 147, 26, 0.15);
+    }
+
+    .token-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--bitcoin-orange), var(--gold-highlight));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--deep-obsidian);
+    }
+
+    .token-name {
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .token-symbol {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-md);
+    }
+
+    .token-stat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .token-stat-label {
+      color: var(--text-secondary);
+    }
+
+    .token-stat-value {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
+    /* ============================================
+       SECTION DIVIDER
+       ============================================ */
+    .section-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: var(--space-2xl) 0;
+    }
+
+    /* ============================================
+       COLOR PALETTE SHOWCASE
+       ============================================ */
+    .palette-section {
+      padding: var(--space-2xl);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .palette-title {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .palette-title h2 {
+      margin-bottom: var(--space-xs);
+    }
+
+    .palette-title p {
+      font-size: 0.875rem;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-md);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .palette-swatch {
+      text-align: center;
+    }
+
+    .swatch-color {
+      height: 80px;
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .swatch-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 768px) {
+      .dashboard-grid,
+      .form-row,
+      .allocation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fee-tier-selector {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .social-links {
+        grid-template-columns: 1fr;
+      }
+
+      .token-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================
+       COLOR PALETTE SHOWCASE
+       ============================================ -->
+  <section class="palette-section">
+    <div class="palette-title fade-up">
+      <h2>Satoshi's Reserve</h2>
+      <p>Color Palette for Bitcoin Vault Theme</p>
+    </div>
+    <div class="palette-grid">
+      <div class="palette-swatch fade-up fade-up-delay-1">
+        <div class="swatch-color" style="background: #F7931A;"></div>
+        <div class="swatch-name">Bitcoin Orange</div>
+        <div class="swatch-hex">#F7931A</div>
+      </div>
+      <div class="palette-swatch fade-up fade-up-delay-1">
+        <div class="swatch-color" style="background: #0D0D0D;"></div>
+        <div class="swatch-name">Deep Obsidian</div>
+        <div class="swatch-hex">#0D0D0D</div>
+      </div>
+      <div class="palette-swatch fade-up fade-up-delay-2">
+        <div class="swatch-color" style="background: #1A1A1A;"></div>
+        <div class="swatch-name">Charcoal</div>
+        <div class="swatch-hex">#1A1A1A</div>
+      </div>
+      <div class="palette-swatch fade-up fade-up-delay-2">
+        <div class="swatch-color" style="background: #8B8680;"></div>
+        <div class="swatch-name">Warm Gray</div>
+        <div class="swatch-hex">#8B8680</div>
+      </div>
+      <div class="palette-swatch fade-up fade-up-delay-3">
+        <div class="swatch-color" style="background: #D4AF37;"></div>
+        <div class="swatch-name">Gold Highlight</div>
+        <div class="swatch-hex">#D4AF37</div>
+      </div>
+      <div class="palette-swatch fade-up fade-up-delay-3">
+        <div class="swatch-color" style="background: #F5F5F0;"></div>
+        <div class="swatch-name">Ivory Text</div>
+        <div class="swatch-hex">#F5F5F0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <span>RadFi Launchpad <span style="color: var(--text-secondary); font-weight: 400;">by YEN</span></span>
+      </div>
+      <div class="header-right">
+        <div class="auth-badge">Authenticated</div>
+        <button class="wallet-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"></path>
+          </svg>
+          <span>bc1q...x7k4</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       PAGE 1: WALLET CONNECT
+       ============================================ -->
+  <section class="wallet-connect-page" style="background: var(--bg-primary);">
+    <div class="wallet-connect-card card fade-up">
+      <div class="wallet-icon-large">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+          <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+          <path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"></path>
+        </svg>
+      </div>
+      <h1>Connect Your Wallet</h1>
+      <p>Connect your Xverse wallet to launch tokens on RadFi</p>
+      <button class="btn btn-primary btn-lg">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+          <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+          <path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"></path>
+        </svg>
+        Connect Xverse Wallet
+      </button>
+      <div class="why-xverse">
+        <h4>Why Xverse?</h4>
+        <ul>
+          <li>Native Bitcoin and Ordinals support</li>
+          <li>Secure Runes transaction signing</li>
+          <li>Industry-leading security standards</li>
+          <li>Seamless RadFi integration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       TAB NAVIGATION
+       ============================================ -->
+  <nav class="tab-nav">
+    <div class="tab-nav-inner">
+      <button class="tab-btn active">Create Token</button>
+      <button class="tab-btn">Airdrop Tool</button>
+      <button class="tab-btn">Flywheel</button>
+      <button class="tab-btn">My Tokens</button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       PAGE 2: CREATE TOKEN FORM
+       ============================================ -->
+  <section class="create-token-page">
+    <div class="container">
+      <div class="page-header fade-up">
+        <h1>Create Token</h1>
+        <p>Launch your Rune token on the Bitcoin network</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-panel fade-up fade-up-delay-1">
+          <div class="form-section">
+            <div class="form-section-title">Token Details</div>
+            <div class="form-group">
+              <label class="form-label">Token Name</label>
+              <input type="text" class="form-input" placeholder="e.g., My Awesome Token">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Symbol</label>
+                <input type="text" class="form-input" placeholder="e.g., MAT">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Decimals</label>
+                <input type="number" class="form-input" placeholder="8" value="8">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Supply</label>
+              <input type="text" class="form-input" placeholder="e.g., 21000000">
+              <div class="form-hint">Maximum tokens that will ever exist</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-panel fade-up fade-up-delay-2">
+          <div class="form-section">
+            <div class="form-section-title">Liquidity Settings</div>
+            <div class="form-group">
+              <div class="slider-container">
+                <div class="slider-header">
+                  <label class="form-label">LP Allocation</label>
+                  <span class="slider-value">25%</span>
+                </div>
+                <input type="range" class="slider" min="0" max="100" value="25">
+              </div>
+              <div class="form-hint">Percentage of tokens allocated to liquidity pool</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fee Tier</label>
+              <div class="fee-tier-selector">
+                <div class="fee-tier-option">
+                  <div class="tier-value">0.01%</div>
+                  <div class="tier-label">Stable</div>
+                </div>
+                <div class="fee-tier-option">
+                  <div class="tier-value">0.05%</div>
+                  <div class="tier-label">Low</div>
+                </div>
+                <div class="fee-tier-option selected">
+                  <div class="tier-value">0.30%</div>
+                  <div class="tier-label">Medium</div>
+                </div>
+                <div class="fee-tier-option">
+                  <div class="tier-value">1.00%</div>
+                  <div class="tier-label">High</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Social Links</div>
+            <div class="social-links">
+              <div class="social-input-group">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <input type="text" class="form-input" placeholder="Twitter URL">
+              </div>
+              <div class="social-input-group">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                <input type="text" class="form-input" placeholder="Telegram URL">
+              </div>
+              <div class="social-input-group">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                <input type="text" class="form-input" placeholder="Website URL">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" style="width: 100%;">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Launch Token
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 3: AIRDROP TOOL
+       ============================================ -->
+  <section class="airdrop-page">
+    <div class="container">
+      <div class="page-header fade-up">
+        <h1>Airdrop Tool</h1>
+        <p>Distribute tokens to multiple recipients</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-panel fade-up fade-up-delay-1">
+          <div class="form-section">
+            <div class="form-section-title">Airdrop Configuration</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Rune ID</label>
+                <input type="text" class="form-input mono" placeholder="e.g., 840000:1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Decimals</label>
+                <input type="number" class="form-input" placeholder="8" value="8">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Uniform Amount</label>
+              <input type="text" class="form-input mono" placeholder="Amount per recipient">
+              <div class="form-hint">Each recipient will receive this amount</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-panel fade-up fade-up-delay-2">
+          <div class="form-section">
+            <div class="form-section-title">Recipients</div>
+            <div class="form-group">
+              <label class="form-label">Recipient Addresses</label>
+              <textarea class="form-input form-textarea" placeholder="Enter one address per line&#10;bc1q...&#10;bc1q...&#10;bc1q..."></textarea>
+              <div class="form-hint">Paste Bitcoin addresses, one per line</div>
+            </div>
+            <button class="btn btn-secondary" style="width: 100%;">Parse Recipients</button>
+          </div>
+
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="progress-stats">
+              <span>Progress: <strong>65 / 100</strong> recipients</span>
+              <span><strong>65%</strong> complete</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 4: FLYWHEEL CONFIG
+       ============================================ -->
+  <section class="flywheel-page">
+    <div class="container">
+      <div class="page-header fade-up">
+        <h1>Flywheel Configuration</h1>
+        <p>Configure automated fee distribution for your token</p>
+      </div>
+
+      <div class="dashboard-panel fade-up fade-up-delay-1" style="margin-bottom: var(--space-xl);">
+        <div class="toggle-container">
+          <div class="toggle active"></div>
+          <div>
+            <div style="font-weight: 500;">Enable Flywheel</div>
+            <div style="font-size: 0.875rem; color: var(--text-secondary);">Automatically distribute fees to stakeholders</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-xl);">
+          <div class="slider-container">
+            <div class="slider-header">
+              <label class="form-label">Fee Rate</label>
+              <span class="slider-value">2.5%</span>
+            </div>
+            <input type="range" class="slider" min="0" max="10" value="2.5" step="0.1">
+          </div>
+        </div>
+
+        <div class="allocation-grid">
+          <div class="allocation-card">
+            <div class="allocation-header">
+              <span class="allocation-label">LP Rewards</span>
+              <span class="allocation-value">40%</span>
+            </div>
+            <input type="range" class="slider" min="0" max="100" value="40">
+          </div>
+          <div class="allocation-card">
+            <div class="allocation-header">
+              <span class="allocation-label">Buybacks</span>
+              <span class="allocation-value">25%</span>
+            </div>
+            <input type="range" class="slider" min="0" max="100" value="25">
+          </div>
+          <div class="allocation-card">
+            <div class="allocation-header">
+              <span class="allocation-label">Treasury</span>
+              <span class="allocation-value">20%</span>
+            </div>
+            <input type="range" class="slider" min="0" max="100" value="20">
+          </div>
+          <div class="allocation-card">
+            <div class="allocation-header">
+              <span class="allocation-label">Holder Airdrops</span>
+              <span class="allocation-value">15%</span>
+            </div>
+            <input type="range" class="slider" min="0" max="100" value="15">
+          </div>
+        </div>
+      </div>
+
+      <div class="comparison-section fade-up fade-up-delay-2">
+        <h3 style="margin-bottom: var(--space-lg);">Comparison Table</h3>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Without Flywheel</th>
+                <th>With Flywheel</th>
+                <th>Improvement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LP APY</td>
+                <td class="table-value">12.5%</td>
+                <td class="table-value accent">24.8%</td>
+                <td class="table-value positive">+98.4%</td>
+              </tr>
+              <tr>
+                <td>Token Burns (Monthly)</td>
+                <td class="table-value">0</td>
+                <td class="table-value accent">125,000</td>
+                <td class="table-value positive">Deflationary</td>
+              </tr>
+              <tr>
+                <td>Holder Rewards</td>
+                <td class="table-value">None</td>
+                <td class="table-value accent">0.15% weekly</td>
+                <td class="table-value positive">Passive income</td>
+              </tr>
+              <tr>
+                <td>Treasury Growth</td>
+                <td class="table-value">Manual</td>
+                <td class="table-value accent">Automated</td>
+                <td class="table-value positive">Sustainable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 5: MY TOKENS
+       ============================================ -->
+  <section class="my-tokens-page">
+    <div class="container">
+      <div class="page-header fade-up">
+        <h1>My Tokens</h1>
+        <p>Manage your launched tokens</p>
+      </div>
+
+      <div class="token-grid">
+        <div class="token-card fade-up fade-up-delay-1">
+          <div class="token-icon">BV</div>
+          <div class="token-name">Bitcoin Vault</div>
+          <div class="token-symbol">$BV</div>
+          <div class="token-stat">
+            <span class="token-stat-label">Supply</span>
+            <span class="token-stat-value">21,000,000</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Holders</span>
+            <span class="token-stat-value">1,247</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Price</span>
+            <span class="token-stat-value">0.00042 BTC</span>
+          </div>
+        </div>
+
+        <div class="token-card fade-up fade-up-delay-2">
+          <div class="token-icon">SR</div>
+          <div class="token-name">Satoshi Reserve</div>
+          <div class="token-symbol">$SATS</div>
+          <div class="token-stat">
+            <span class="token-stat-label">Supply</span>
+            <span class="token-stat-value">100,000,000</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Holders</span>
+            <span class="token-stat-value">892</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Price</span>
+            <span class="token-stat-value">0.00008 BTC</span>
+          </div>
+        </div>
+
+        <div class="token-card fade-up fade-up-delay-3">
+          <div class="token-icon">RG</div>
+          <div class="token-name">Rune Gold</div>
+          <div class="token-symbol">$RGLD</div>
+          <div class="token-stat">
+            <span class="token-stat-label">Supply</span>
+            <span class="token-stat-value">10,000,000</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Holders</span>
+            <span class="token-stat-value">2,104</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Price</span>
+            <span class="token-stat-value">0.00156 BTC</span>
+          </div>
+        </div>
+
+        <div class="token-card fade-up fade-up-delay-4">
+          <div class="token-icon">OX</div>
+          <div class="token-name">Ordinal X</div>
+          <div class="token-symbol">$ORX</div>
+          <div class="token-stat">
+            <span class="token-stat-label">Supply</span>
+            <span class="token-stat-value">50,000,000</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Holders</span>
+            <span class="token-stat-value">567</span>
+          </div>
+          <div class="token-stat">
+            <span class="token-stat-label">Price</span>
+            <span class="token-stat-value">0.00023 BTC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       CONSOLE OUTPUT
+       ============================================ -->
+  <div class="container" style="padding-bottom: var(--space-2xl);">
+    <div class="console expanded fade-up">
+      <div class="console-header">
+        <div class="console-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          Console Output
+        </div>
+        <div class="console-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="console-body">
+        <div class="console-line">
+          <span class="console-timestamp">[14:32:01]</span>
+          <span class="console-message">Initializing RadFi Launchpad...</span>
+        </div>
+        <div class="console-line">
+          <span class="console-timestamp">[14:32:02]</span>
+          <span class="console-message success">Connected to Bitcoin network (mainnet)</span>
+        </div>
+        <div class="console-line">
+          <span class="console-timestamp">[14:32:03]</span>
+          <span class="console-message">Fetching wallet balance...</span>
+        </div>
+        <div class="console-line">
+          <span class="console-timestamp">[14:32:04]</span>
+          <span class="console-message success">Balance: 0.0542 BTC | 4 Rune tokens</span>
+        </div>
+        <div class="console-line">
+          <span class="console-timestamp">[14:32:05]</span>
+          <span class="console-message warning">Gas fees elevated: 42 sat/vB recommended</span>
+        </div>
+        <div class="console-line">
+          <span class="console-timestamp">[14:32:06]</span>
+          <span class="console-message success">Ready for token operations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Intersection Observer for fade-up animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+
+    // Tab navigation interactivity
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Fee tier selector interactivity
+    document.querySelectorAll('.fee-tier-option').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('.fee-tier-option').forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+      });
+    });
+
+    // Toggle interactivity
+    document.querySelectorAll('.toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('active');
+      });
+    });
+
+    // Console toggle
+    document.querySelectorAll('.console-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('expanded');
+      });
+    });
+
+    // Slider value updates
+    document.querySelectorAll('.slider').forEach(slider => {
+      const container = slider.closest('.slider-container') || slider.closest('.allocation-card');
+      if (container) {
+        const valueDisplay = container.querySelector('.slider-value, .allocation-value');
+        if (valueDisplay) {
+          slider.addEventListener('input', () => {
+            const suffix = valueDisplay.textContent.includes('%') ? '%' : '';
+            valueDisplay.textContent = slider.value + suffix;
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

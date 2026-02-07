@@ -1,0 +1,1509 @@
+<!--
+MAKEOVER_METADATA
+theme: cyber-vault
+dna: H4-L6-G5-D3-C6-N4
+styling_system: Tailwind
+pages: wallet-connect, create-token, airdrop-tool, flywheel-config, my-tokens
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Vault - RadFi Launchpad Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'vault': {
+              'deep': '#0a0e14',
+              'surface': '#0f1419',
+              'panel': '#151b23',
+              'border': '#1e2630',
+              'silver': '#9ca8b7',
+              'silver-bright': '#c8d1dc',
+              'teal': '#2dd4bf',
+              'teal-dim': '#1a8a7c',
+              'gold': '#d4a574',
+              'gold-bright': '#e8c49a',
+              'navy': '#1b2838',
+              'navy-light': '#243447',
+            }
+          },
+          fontFamily: {
+            'mono': ['IBM Plex Mono', 'monospace'],
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* === BASE TYPOGRAPHY === */
+    html {
+      font-feature-settings: "kern" 1, "liga" 1;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* Curly quotes */
+    q::before { content: "\201C"; }
+    q::after { content: "\201D"; }
+
+    /* ALL CAPS letterspacing */
+    .caps {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* === COLOR SYSTEM === */
+    :root {
+      --vault-deep: #0a0e14;
+      --vault-surface: #0f1419;
+      --vault-panel: #151b23;
+      --vault-border: #1e2630;
+      --vault-silver: #9ca8b7;
+      --vault-silver-bright: #c8d1dc;
+      --vault-teal: #2dd4bf;
+      --vault-teal-dim: #1a8a7c;
+      --vault-gold: #d4a574;
+      --vault-gold-bright: #e8c49a;
+      --vault-navy: #1b2838;
+      --vault-navy-light: #243447;
+    }
+
+    body {
+      background: var(--vault-deep);
+      color: var(--vault-silver);
+    }
+
+    /* === PARALLAX SYSTEM (N4) === */
+    .parallax-container {
+      perspective: 1000px;
+      overflow-x: hidden;
+    }
+
+    .parallax-slow {
+      animation: parallax-slow linear;
+      animation-timeline: scroll();
+    }
+
+    .parallax-medium {
+      animation: parallax-medium linear;
+      animation-timeline: scroll();
+    }
+
+    .parallax-fast {
+      animation: parallax-fast linear;
+      animation-timeline: scroll();
+    }
+
+    @keyframes parallax-slow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-60px); }
+    }
+
+    @keyframes parallax-medium {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120px); }
+    }
+
+    @keyframes parallax-fast {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
+    }
+
+    /* === SCROLL REVEAL ANIMATIONS === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal-up linear forwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    @keyframes reveal-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: reveal-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .reveal-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+    .reveal-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+    .reveal-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+    .reveal-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+    .reveal-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+    .reveal-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+
+    /* === FLOATING HEADER (H4) === */
+    .floating-header {
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      background: rgba(15, 20, 25, 0.85);
+      border: 1px solid rgba(30, 38, 48, 0.6);
+    }
+
+    /* === PANEL STYLING (L6) === */
+    .vault-panel {
+      background: var(--vault-panel);
+      border: 1px solid var(--vault-border);
+      border-radius: 4px;
+    }
+
+    .vault-panel-elevated {
+      background: linear-gradient(135deg, var(--vault-panel) 0%, rgba(27, 40, 56, 0.4) 100%);
+      border: 1px solid var(--vault-border);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+    }
+
+    /* === TABLE STYLING (G5) === */
+    .vault-table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .vault-table th {
+      background: var(--vault-navy);
+      border-bottom: 1px solid var(--vault-border);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--vault-silver);
+    }
+
+    .vault-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--vault-border);
+      transition: background 0.15s ease;
+    }
+
+    .vault-table tbody tr:hover td {
+      background: rgba(45, 212, 191, 0.04);
+    }
+
+    /* === BUTTON SYSTEM === */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--vault-teal) 0%, var(--vault-teal-dim) 100%);
+      color: var(--vault-deep);
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 4px;
+      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(45, 212, 191, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--vault-silver-bright);
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 4px;
+      border: 1px solid var(--vault-border);
+      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--vault-teal-dim);
+      color: var(--vault-teal);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--vault-gold) 0%, #b8956a 100%);
+      color: var(--vault-deep);
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 4px;
+      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(212, 165, 116, 0.3);
+    }
+
+    /* === INPUT SYSTEM === */
+    .vault-input {
+      background: var(--vault-surface);
+      border: 1px solid var(--vault-border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      color: var(--vault-silver-bright);
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .vault-input:focus {
+      outline: none;
+      border-color: var(--vault-teal-dim);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.1);
+    }
+
+    .vault-input::placeholder {
+      color: rgba(156, 168, 183, 0.5);
+    }
+
+    .vault-textarea {
+      background: var(--vault-surface);
+      border: 1px solid var(--vault-border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      color: var(--vault-silver-bright);
+      transition: all 0.2s ease;
+      width: 100%;
+      resize: vertical;
+      min-height: 120px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+    }
+
+    .vault-textarea:focus {
+      outline: none;
+      border-color: var(--vault-teal-dim);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.1);
+    }
+
+    /* === TOGGLE SWITCH === */
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      background: var(--vault-navy);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-switch.active {
+      background: var(--vault-teal-dim);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: var(--vault-silver);
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(24px);
+      background: var(--vault-teal);
+    }
+
+    /* === SLIDER === */
+    .vault-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--vault-navy);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .vault-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--vault-teal);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .vault-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* === PROGRESS BAR === */
+    .progress-bar {
+      height: 4px;
+      background: var(--vault-navy);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--vault-teal-dim), var(--vault-teal));
+      border-radius: 2px;
+      transition: width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .progress-bar-gold .progress-bar-fill {
+      background: linear-gradient(90deg, #b8956a, var(--vault-gold));
+    }
+
+    /* === CARD SYSTEM (C6) === */
+    .vault-card {
+      background: var(--vault-panel);
+      border: 1px solid var(--vault-border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .vault-card:hover {
+      border-color: rgba(45, 212, 191, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    /* === STATUS INDICATORS === */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .status-dot.success { background: var(--vault-teal); }
+    .status-dot.warning { background: var(--vault-gold); }
+    .status-dot.error { background: #e57373; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* === GRID BACKGROUND TEXTURE === */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(30, 38, 48, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 38, 48, 0.3) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* === SECTION DIVIDER === */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--vault-border), transparent);
+    }
+
+    /* === MONOSPACE DATA === */
+    .mono-data {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--vault-teal);
+    }
+
+    /* === FEE BADGE === */
+    .fee-badge {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--vault-teal);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* === NAV PILL === */
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 4px;
+      color: var(--vault-silver);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover {
+      background: rgba(45, 212, 191, 0.08);
+      color: var(--vault-silver-bright);
+    }
+
+    .nav-pill.active {
+      background: var(--vault-teal-dim);
+      color: var(--vault-deep);
+      font-weight: 500;
+    }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* === MOBILE ADJUSTMENTS === */
+    @media (max-width: 768px) {
+      .parallax-slow, .parallax-medium, .parallax-fast {
+        animation: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans parallax-container">
+
+  <!-- ============================================
+       THEME HEADER
+       ============================================ -->
+  <section class="py-16 px-8 border-b border-vault-border">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[11px] text-vault-silver tracking-wider">Theme Preview</span>
+      </div>
+      <h1 class="text-4xl font-semibold text-vault-silver-bright mb-4" style="letter-spacing: -0.01em;">Cyber Vault</h1>
+      <p class="text-lg text-vault-silver mb-8 max-w-2xl" style="line-height: 1.6;">
+        A secure, institutional aesthetic merging Bloomberg Terminal precision with Swiss banking discretion.
+        Built for high-value Bitcoin operations.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <span class="caps text-[10px] text-vault-silver/60 block mb-2">DNA</span>
+          <code class="mono-data">H4-L6-G5-D3-C6-N4</code>
+        </div>
+        <div>
+          <span class="caps text-[10px] text-vault-silver/60 block mb-2">References</span>
+          <p class="text-sm text-vault-silver-bright">Bloomberg Terminal, SpaceX Mission Control, Swiss Banking</p>
+        </div>
+        <div>
+          <span class="caps text-[10px] text-vault-silver/60 block mb-2">Palette</span>
+          <p class="text-sm text-vault-silver-bright">"Encrypted Reserve"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       COLOR PALETTE
+       ============================================ -->
+  <section class="py-16 px-8 reveal">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-xl font-semibold text-vault-silver-bright mb-2">Color Palette</h2>
+      <p class="text-vault-silver mb-8">"Encrypted Reserve" - Deep navy blues, cool silver, teal accent, warm gold highlights</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+        <!-- Deep -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-24 bg-vault-deep border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Deep</p>
+            <code class="text-xs text-vault-silver font-mono">#0a0e14</code>
+          </div>
+        </div>
+        <!-- Surface -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-24 bg-vault-surface border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Surface</p>
+            <code class="text-xs text-vault-silver font-mono">#0f1419</code>
+          </div>
+        </div>
+        <!-- Panel -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-24 bg-vault-panel border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Panel</p>
+            <code class="text-xs text-vault-silver font-mono">#151b23</code>
+          </div>
+        </div>
+        <!-- Silver -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-24 bg-vault-silver border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Silver</p>
+            <code class="text-xs text-vault-silver font-mono">#9ca8b7</code>
+          </div>
+        </div>
+        <!-- Silver Bright -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-24 bg-vault-silver-bright border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Silver Bright</p>
+            <code class="text-xs text-vault-silver font-mono">#c8d1dc</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Teal -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-20 bg-vault-teal border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Teal Accent</p>
+            <code class="text-xs text-vault-silver font-mono">#2dd4bf</code>
+          </div>
+        </div>
+        <!-- Teal Dim -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-20 bg-vault-teal-dim border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Teal Dim</p>
+            <code class="text-xs text-vault-silver font-mono">#1a8a7c</code>
+          </div>
+        </div>
+        <!-- Gold -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-20 bg-vault-gold border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Gold</p>
+            <code class="text-xs text-vault-silver font-mono">#d4a574</code>
+          </div>
+        </div>
+        <!-- Navy -->
+        <div class="vault-panel overflow-hidden">
+          <div class="h-20 bg-vault-navy border-b border-vault-border"></div>
+          <div class="p-4">
+            <p class="text-sm font-medium text-vault-silver-bright">Navy</p>
+            <code class="text-xs text-vault-silver font-mono">#1b2838</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 vault-panel p-6">
+        <h3 class="text-sm font-medium text-vault-silver-bright mb-4">Color Story</h3>
+        <p class="text-sm text-vault-silver leading-relaxed">
+          The deep navy foundation evokes institutional security - think Swiss vault doors and encrypted data centers.
+          Cool silvers communicate precision and trustworthiness. Teal serves as the primary action color (sparingly, under 10% surface area),
+          representing active transactions and secure operations. Warm gold highlights mark premium features and successful states,
+          a nod to the underlying asset: Bitcoin.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 1: WALLET CONNECT
+       ============================================ -->
+  <section class="py-16 px-8 grid-bg reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Page 1</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">Wallet Connect</h2>
+      </div>
+
+      <!-- Floating Header Demo -->
+      <div class="floating-header rounded-lg p-4 mb-8 flex items-center justify-between parallax-slow">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-vault-teal/20 flex items-center justify-center">
+            <span class="text-vault-teal font-bold text-sm">R</span>
+          </div>
+          <span class="font-semibold text-vault-silver-bright">RadFi Launchpad</span>
+          <span class="text-vault-silver text-sm">by YEN</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="nav-pill text-sm">Launch</span>
+          <span class="nav-pill text-sm">Airdrop</span>
+          <span class="nav-pill text-sm">Flywheel</span>
+          <button class="btn-secondary text-sm py-2 px-4">Connect Wallet</button>
+        </div>
+      </div>
+
+      <!-- Connect Screen -->
+      <div class="vault-panel-elevated max-w-lg mx-auto p-8 parallax-medium">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 rounded-lg bg-vault-navy mx-auto mb-6 flex items-center justify-center">
+            <svg class="w-8 h-8 text-vault-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-semibold text-vault-silver-bright mb-2">Connect Your Wallet</h3>
+          <p class="text-vault-silver">Secure access to Bitcoin L1 rune deployment</p>
+        </div>
+
+        <button class="w-full vault-card p-4 flex items-center gap-4 mb-4 hover:border-vault-teal/50 transition-all group">
+          <div class="w-12 h-12 rounded bg-[#EE7A30]/10 flex items-center justify-center flex-shrink-0">
+            <span class="text-[#EE7A30] font-bold text-lg">X</span>
+          </div>
+          <div class="text-left flex-1">
+            <p class="font-medium text-vault-silver-bright group-hover:text-vault-teal transition-colors">Xverse Wallet</p>
+            <p class="text-sm text-vault-silver">Recommended for Bitcoin L1</p>
+          </div>
+          <svg class="w-5 h-5 text-vault-silver group-hover:text-vault-teal transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <div class="mt-8 pt-6 border-t border-vault-border">
+          <p class="caps text-[10px] text-vault-silver/60 mb-4">Why Xverse?</p>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="status-dot success mt-1.5 flex-shrink-0"></div>
+              <p class="text-sm text-vault-silver">Native Bitcoin L1 support</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="status-dot success mt-1.5 flex-shrink-0"></div>
+              <p class="text-sm text-vault-silver">Runes & Ordinals compatible</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="status-dot success mt-1.5 flex-shrink-0"></div>
+              <p class="text-sm text-vault-silver">Secure PSBT signing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 2: CREATE TOKEN
+       ============================================ -->
+  <section class="py-16 px-8 reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Page 2</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">Create Token</h2>
+      </div>
+
+      <!-- Header Info -->
+      <div class="vault-panel p-6 mb-8 parallax-slow">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xl font-semibold text-vault-silver-bright mb-1">Launch Your Rune</h3>
+            <p class="text-vault-silver">Deploy a new rune token on Bitcoin L1 via RadFi</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="status-dot success"></span>
+            <span class="text-sm text-vault-silver">Connected</span>
+            <code class="mono-data text-sm ml-2">bc1q...x7f4</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Form -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Basic Info Panel -->
+          <div class="vault-panel-elevated p-6">
+            <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Token Details</h4>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-sm text-vault-silver mb-2">Rune Name</label>
+                <input type="text" class="vault-input font-mono" placeholder="MYTOKEN" value="RADFI">
+              </div>
+              <div>
+                <label class="block text-sm text-vault-silver mb-2">Symbol</label>
+                <input type="text" class="vault-input font-mono" placeholder="MTK" value="RADFI">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="block text-sm text-vault-silver mb-2">Description</label>
+              <textarea class="vault-textarea" placeholder="Describe your token...">RadFi protocol governance token for Bitcoin L1 rune launches.</textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-vault-silver mb-2">Website</label>
+                <input type="text" class="vault-input" placeholder="https://" value="https://radfi.xyz">
+              </div>
+              <div>
+                <label class="block text-sm text-vault-silver mb-2">Twitter</label>
+                <input type="text" class="vault-input" placeholder="@handle" value="@RadFiProtocol">
+              </div>
+            </div>
+          </div>
+
+          <!-- Pool Configuration Panel -->
+          <div class="vault-panel-elevated p-6">
+            <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Pool Configuration</h4>
+
+            <div class="mb-6">
+              <label class="block text-sm text-vault-silver mb-3">Pool Fee Tier</label>
+              <div class="grid grid-cols-3 gap-3">
+                <button class="vault-panel p-4 text-center hover:border-vault-teal/50 transition-all">
+                  <p class="text-lg font-semibold text-vault-silver-bright">0.3%</p>
+                  <p class="text-xs text-vault-silver">Standard</p>
+                </button>
+                <button class="vault-panel p-4 text-center border-vault-teal/50 bg-vault-teal/5">
+                  <p class="text-lg font-semibold text-vault-teal">0.5%</p>
+                  <p class="text-xs text-vault-teal">Recommended</p>
+                </button>
+                <button class="vault-panel p-4 text-center hover:border-vault-teal/50 transition-all">
+                  <p class="text-lg font-semibold text-vault-silver-bright">1.0%</p>
+                  <p class="text-xs text-vault-silver">High Volume</p>
+                </button>
+              </div>
+              <p class="text-xs text-vault-silver mt-2">0.5% (Lowest in market!)</p>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-3">
+                <label class="text-sm text-vault-silver">LP Allocation</label>
+                <span class="mono-data">80%</span>
+              </div>
+              <input type="range" class="vault-slider" value="80" min="50" max="100">
+              <div class="flex justify-between text-xs text-vault-silver/60 mt-1">
+                <span>50%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <label class="text-sm text-vault-silver">Diamond Hands Reward</label>
+                <span class="mono-data">5%</span>
+              </div>
+              <input type="range" class="vault-slider" value="5" min="0" max="20">
+              <p class="text-xs text-vault-silver/60 mt-1">Bonus rewards for long-term holders</p>
+            </div>
+          </div>
+
+          <!-- Feature Toggles Panel -->
+          <div class="vault-panel-elevated p-6">
+            <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Features</h4>
+
+            <div class="space-y-4">
+              <div class="flex items-center justify-between py-3 border-b border-vault-border">
+                <div>
+                  <p class="text-sm font-medium text-vault-silver-bright">Enable Airdrop</p>
+                  <p class="text-xs text-vault-silver">Distribute tokens to community members</p>
+                </div>
+                <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+              </div>
+
+              <div class="flex items-center justify-between py-3">
+                <div>
+                  <p class="text-sm font-medium text-vault-silver-bright">Enable Flywheel</p>
+                  <p class="text-xs text-vault-silver">Automated fee distribution system</p>
+                </div>
+                <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Summary -->
+        <div class="space-y-6">
+          <!-- Fee Summary -->
+          <div class="vault-panel-elevated p-6 sticky top-8">
+            <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Fee Summary</h4>
+
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between">
+                <span class="text-sm text-vault-silver">Protocol Fee</span>
+                <span class="text-sm text-vault-silver-bright">0.5%</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sm text-vault-silver">Network Fee (est.)</span>
+                <span class="text-sm text-vault-silver-bright">~2,500 sats</span>
+              </div>
+              <div class="h-px bg-vault-border"></div>
+              <div class="flex justify-between">
+                <span class="text-sm text-vault-silver">You Receive</span>
+                <span class="text-sm font-semibold text-vault-gold">99.5% of raised funds</span>
+              </div>
+            </div>
+
+            <div class="vault-panel p-4 bg-vault-teal/5 border-vault-teal/20 mb-6">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-vault-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <p class="text-xs text-vault-silver">All transactions are secured with PSBT signing. Your keys never leave your wallet.</p>
+              </div>
+            </div>
+
+            <button class="btn-gold w-full text-center">
+              Launch Token
+            </button>
+
+            <p class="text-xs text-center text-vault-silver/60 mt-4">
+              Review all details before launching. This action is irreversible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 3: AIRDROP TOOL
+       ============================================ -->
+  <section class="py-16 px-8 grid-bg reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Page 3</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">Airdrop Tool</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Configuration -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Distribution Settings</h4>
+
+          <div class="space-y-4 mb-6">
+            <div>
+              <label class="block text-sm text-vault-silver mb-2">Rune ID</label>
+              <input type="text" class="vault-input font-mono" placeholder="840000:1" value="840000:1">
+            </div>
+            <div>
+              <label class="block text-sm text-vault-silver mb-2">Decimals</label>
+              <input type="number" class="vault-input font-mono" placeholder="8" value="8">
+            </div>
+            <div>
+              <label class="block text-sm text-vault-silver mb-2">Uniform Amount (per recipient)</label>
+              <input type="text" class="vault-input font-mono" placeholder="1000" value="1000">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-vault-silver mb-2">Recipients</label>
+            <textarea class="vault-textarea h-40" placeholder="Enter addresses, one per line...">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4
+bc1q9h6yzs4c3z5fdwh3azy4rq5ty3z5a7d8qxj2mv
+bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu</textarea>
+            <p class="text-xs text-vault-silver/60 mt-2">4 addresses entered</p>
+          </div>
+        </div>
+
+        <!-- Actions & Status -->
+        <div class="space-y-6">
+          <!-- Action Buttons -->
+          <div class="vault-panel-elevated p-6">
+            <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Actions</h4>
+
+            <div class="grid grid-cols-3 gap-3">
+              <button class="btn-secondary py-3">Parse</button>
+              <button class="btn-secondary py-3">Validate</button>
+              <button class="btn-primary py-3">Execute</button>
+            </div>
+          </div>
+
+          <!-- Progress State -->
+          <div class="vault-panel-elevated p-6">
+            <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Distribution Progress</h4>
+
+            <div class="mb-4">
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-vault-silver">Processing</span>
+                <span class="mono-data">3 / 4</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 py-2">
+                <div class="status-dot success"></div>
+                <code class="text-xs font-mono text-vault-silver flex-1 truncate">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code>
+                <span class="text-xs text-vault-teal">Confirmed</span>
+              </div>
+              <div class="flex items-center gap-3 py-2">
+                <div class="status-dot success"></div>
+                <code class="text-xs font-mono text-vault-silver flex-1 truncate">bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4</code>
+                <span class="text-xs text-vault-teal">Confirmed</span>
+              </div>
+              <div class="flex items-center gap-3 py-2">
+                <div class="status-dot warning" style="animation: pulse 1s infinite;"></div>
+                <code class="text-xs font-mono text-vault-silver flex-1 truncate">bc1q9h6yzs4c3z5fdwh3azy4rq5ty3z5a7d8qxj2mv</code>
+                <span class="text-xs text-vault-gold">Pending</span>
+              </div>
+              <div class="flex items-center gap-3 py-2 opacity-50">
+                <div class="w-2 h-2 rounded-full bg-vault-border"></div>
+                <code class="text-xs font-mono text-vault-silver flex-1 truncate">bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu</code>
+                <span class="text-xs text-vault-silver">Queued</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="vault-panel p-4 text-center">
+              <p class="text-2xl font-semibold text-vault-silver-bright">4,000</p>
+              <p class="text-xs text-vault-silver caps">Total Tokens</p>
+            </div>
+            <div class="vault-panel p-4 text-center">
+              <p class="text-2xl font-semibold text-vault-gold">~3,200</p>
+              <p class="text-xs text-vault-silver caps">Est. Sats Fee</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 4: FLYWHEEL CONFIG
+       ============================================ -->
+  <section class="py-16 px-8 reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Page 4</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">Flywheel Configuration</h2>
+      </div>
+
+      <!-- Enable Toggle -->
+      <div class="vault-panel-elevated p-6 mb-6 flex items-center justify-between parallax-slow">
+        <div>
+          <h3 class="text-lg font-semibold text-vault-silver-bright mb-1">Flywheel System</h3>
+          <p class="text-sm text-vault-silver">Automated fee distribution across protocol functions</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-vault-silver">Disabled</span>
+          <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+          <span class="text-sm text-vault-teal">Enabled</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Fee Rate -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Fee Rate</h4>
+
+          <div class="text-center mb-6">
+            <p class="text-4xl font-semibold text-vault-teal mb-1">2.5%</p>
+            <p class="text-xs text-vault-silver">Per Transaction</p>
+          </div>
+
+          <input type="range" class="vault-slider mb-4" value="25" min="0" max="100">
+
+          <div class="flex justify-between text-xs text-vault-silver/60">
+            <span>0%</span>
+            <span>5%</span>
+            <span>10%</span>
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Quick Presets</h4>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button class="vault-panel p-3 text-center hover:border-vault-teal/50 transition-all">
+              <p class="text-sm font-medium text-vault-silver-bright">Growth</p>
+              <p class="text-xs text-vault-silver">LP Heavy</p>
+            </button>
+            <button class="vault-panel p-3 text-center border-vault-gold/50 bg-vault-gold/5">
+              <p class="text-sm font-medium text-vault-gold">Balanced</p>
+              <p class="text-xs text-vault-gold/80">Recommended</p>
+            </button>
+            <button class="vault-panel p-3 text-center hover:border-vault-teal/50 transition-all">
+              <p class="text-sm font-medium text-vault-silver-bright">Aggressive</p>
+              <p class="text-xs text-vault-silver">Buyback Focus</p>
+            </button>
+            <button class="vault-panel p-3 text-center hover:border-vault-teal/50 transition-all">
+              <p class="text-sm font-medium text-vault-silver-bright">Community</p>
+              <p class="text-xs text-vault-silver">Airdrop Focus</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Allocation Display -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Current Split</h4>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-vault-silver">LP Rewards</span>
+                <span class="text-vault-teal font-medium">40%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 40%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-vault-silver">Buybacks</span>
+                <span class="text-vault-teal font-medium">25%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 25%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-vault-silver">Treasury</span>
+                <span class="text-vault-gold font-medium">20%</span>
+              </div>
+              <div class="progress-bar progress-bar-gold">
+                <div class="progress-bar-fill" style="width: 20%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-vault-silver">Airdrops</span>
+                <span class="text-vault-teal font-medium">15%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 15%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Allocation Sliders -->
+      <div class="vault-panel-elevated p-6 mt-6">
+        <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Fine-Tune Allocations</h4>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="text-sm text-vault-silver">LP Rewards</label>
+              <span class="mono-data">40%</span>
+            </div>
+            <input type="range" class="vault-slider" value="40" min="0" max="100">
+            <p class="text-xs text-vault-silver/60 mt-1">Incentivize liquidity providers</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="text-sm text-vault-silver">Buybacks</label>
+              <span class="mono-data">25%</span>
+            </div>
+            <input type="range" class="vault-slider" value="25" min="0" max="100">
+            <p class="text-xs text-vault-silver/60 mt-1">Automatic token buyback and burn</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="text-sm text-vault-silver">Treasury</label>
+              <span class="mono-data">20%</span>
+            </div>
+            <input type="range" class="vault-slider" value="20" min="0" max="100">
+            <p class="text-xs text-vault-silver/60 mt-1">Protocol development fund</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="text-sm text-vault-silver">Airdrops</label>
+              <span class="mono-data">15%</span>
+            </div>
+            <input type="range" class="vault-slider" value="15" min="0" max="100">
+            <p class="text-xs text-vault-silver/60 mt-1">Community distribution pool</p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-vault-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="status-dot success"></div>
+            <span class="text-sm text-vault-silver">Total allocation: <span class="text-vault-teal font-medium">100%</span></span>
+          </div>
+          <button class="btn-primary">Save Configuration</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       PAGE 5: MY TOKENS
+       ============================================ -->
+  <section class="py-16 px-8 reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Page 5</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">My Tokens</h2>
+      </div>
+
+      <!-- Token Table (G5 - Table/Rows) -->
+      <div class="vault-panel-elevated overflow-hidden">
+        <table class="vault-table w-full">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Rune ID</th>
+              <th>Supply</th>
+              <th>Pool TVL</th>
+              <th>24h Volume</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded bg-vault-teal/10 flex items-center justify-center">
+                    <span class="text-vault-teal font-bold">R</span>
+                  </div>
+                  <div>
+                    <p class="font-medium text-vault-silver-bright">RADFI</p>
+                    <p class="text-xs text-vault-silver">RadFi Token</p>
+                  </div>
+                </div>
+              </td>
+              <td><code class="mono-data text-sm">840000:1</code></td>
+              <td class="text-vault-silver-bright">21,000,000</td>
+              <td class="text-vault-teal">12.5 BTC</td>
+              <td class="text-vault-silver-bright">0.8 BTC</td>
+              <td>
+                <span class="fee-badge">Active</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded bg-vault-gold/10 flex items-center justify-center">
+                    <span class="text-vault-gold font-bold">Y</span>
+                  </div>
+                  <div>
+                    <p class="font-medium text-vault-silver-bright">YEN</p>
+                    <p class="text-xs text-vault-silver">YEN Protocol</p>
+                  </div>
+                </div>
+              </td>
+              <td><code class="mono-data text-sm">840001:3</code></td>
+              <td class="text-vault-silver-bright">100,000,000</td>
+              <td class="text-vault-gold">45.2 BTC</td>
+              <td class="text-vault-silver-bright">3.1 BTC</td>
+              <td>
+                <span class="fee-badge">Active</span>
+              </td>
+            </tr>
+            <tr class="opacity-60">
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded bg-vault-navy flex items-center justify-center">
+                    <span class="text-vault-silver font-bold">T</span>
+                  </div>
+                  <div>
+                    <p class="font-medium text-vault-silver-bright">TEST</p>
+                    <p class="text-xs text-vault-silver">Test Token</p>
+                  </div>
+                </div>
+              </td>
+              <td><code class="mono-data text-sm">840002:7</code></td>
+              <td class="text-vault-silver-bright">1,000,000</td>
+              <td class="text-vault-silver">0 BTC</td>
+              <td class="text-vault-silver">0 BTC</td>
+              <td>
+                <span class="px-3 py-1 rounded-xl text-xs bg-vault-navy text-vault-silver">Draft</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State Example -->
+      <div class="vault-panel-elevated p-12 mt-6 text-center">
+        <div class="w-16 h-16 rounded-lg bg-vault-navy mx-auto mb-6 flex items-center justify-center">
+          <svg class="w-8 h-8 text-vault-silver" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-vault-silver-bright mb-2">No tokens yet</h3>
+        <p class="text-vault-silver mb-6">Launch your first rune token on Bitcoin L1</p>
+        <button class="btn-primary">Create Token</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       COMPONENT SHOWCASE
+       ============================================ -->
+  <section class="py-16 px-8 grid-bg reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Component Library</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">UI Components</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Buttons -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Buttons</h4>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-3">
+              <button class="btn-primary">Primary Action</button>
+              <button class="btn-secondary">Secondary</button>
+              <button class="btn-gold">Launch Token</button>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button class="btn-primary py-2 px-4 text-sm">Small Primary</button>
+              <button class="btn-secondary py-2 px-4 text-sm">Small Secondary</button>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button class="btn-primary opacity-50 cursor-not-allowed">Disabled</button>
+              <button class="btn-secondary opacity-50 cursor-not-allowed">Disabled</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inputs -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Inputs</h4>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm text-vault-silver mb-2">Text Input</label>
+              <input type="text" class="vault-input" placeholder="Enter value...">
+            </div>
+            <div>
+              <label class="block text-sm text-vault-silver mb-2">Monospace Input</label>
+              <input type="text" class="vault-input font-mono" placeholder="0x..." value="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">
+            </div>
+            <div>
+              <label class="block text-sm text-vault-silver mb-2">Disabled</label>
+              <input type="text" class="vault-input opacity-50 cursor-not-allowed" value="Read only" disabled>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Cards (C6 - Thumbnail + Details)</h4>
+          <div class="space-y-4">
+            <div class="vault-card p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded bg-vault-teal/10 flex items-center justify-center flex-shrink-0">
+                <span class="text-vault-teal font-bold">R</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-vault-silver-bright">RADFI Token</p>
+                <p class="text-sm text-vault-silver truncate">840000:1 - Active Pool</p>
+              </div>
+              <span class="fee-badge flex-shrink-0">12.5 BTC</span>
+            </div>
+            <div class="vault-card p-4 flex items-center gap-4">
+              <div class="w-12 h-12 rounded bg-vault-gold/10 flex items-center justify-center flex-shrink-0">
+                <span class="text-vault-gold font-bold">Y</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-vault-silver-bright">YEN Protocol</p>
+                <p class="text-sm text-vault-silver truncate">840001:3 - High Volume</p>
+              </div>
+              <span class="fee-badge flex-shrink-0">45.2 BTC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bars -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Progress Bars</h4>
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-vault-silver">Teal Progress</span>
+                <span class="mono-data">75%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-vault-silver">Gold Progress</span>
+                <span class="text-vault-gold">50%</span>
+              </div>
+              <div class="progress-bar progress-bar-gold">
+                <div class="progress-bar-fill" style="width: 50%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-vault-silver">Indeterminate</span>
+              </div>
+              <div class="progress-bar overflow-hidden">
+                <div class="progress-bar-fill" style="width: 30%; animation: indeterminate 1.5s infinite ease-in-out;"></div>
+              </div>
+            </div>
+          </div>
+          <style>
+            @keyframes indeterminate {
+              0% { transform: translateX(-100%); }
+              100% { transform: translateX(400%); }
+            }
+          </style>
+        </div>
+
+        <!-- Status & Badges -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Status Indicators</h4>
+          <div class="space-y-4">
+            <div class="flex items-center gap-6">
+              <div class="flex items-center gap-2">
+                <div class="status-dot success"></div>
+                <span class="text-sm text-vault-silver">Success</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="status-dot warning"></div>
+                <span class="text-sm text-vault-silver">Warning</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="status-dot error"></div>
+                <span class="text-sm text-vault-silver">Error</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="fee-badge">Active</span>
+              <span class="px-3 py-1 rounded-xl text-xs bg-vault-gold/10 border border-vault-gold/30 text-vault-gold">Premium</span>
+              <span class="px-3 py-1 rounded-xl text-xs bg-vault-navy text-vault-silver">Draft</span>
+              <span class="px-3 py-1 rounded-xl text-xs bg-red-900/20 border border-red-500/30 text-red-400">Error</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggles & Sliders -->
+        <div class="vault-panel-elevated p-6">
+          <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Controls</h4>
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-vault-silver">Toggle Off</span>
+              <div class="toggle-switch" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-vault-silver">Toggle On</span>
+              <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-vault-silver">Slider</span>
+                <span class="mono-data">65%</span>
+              </div>
+              <input type="range" class="vault-slider" value="65">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="vault-panel-elevated p-6 mt-8">
+        <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Typography</h4>
+        <div class="space-y-4">
+          <div>
+            <p class="text-3xl font-semibold text-vault-silver-bright" style="letter-spacing: -0.01em;">Heading Large - Inter Semibold</p>
+          </div>
+          <div>
+            <p class="text-xl font-semibold text-vault-silver-bright">Heading Medium - Inter Semibold</p>
+          </div>
+          <div>
+            <p class="text-base text-vault-silver" style="line-height: 1.6;">Body text uses Inter Regular at 16px with 1.6 line height. This ensures comfortable reading for longer content blocks. The silver color provides good contrast against the dark backgrounds while remaining easy on the eyes.</p>
+          </div>
+          <div>
+            <p class="text-sm text-vault-silver/80">Secondary text - smaller, muted for supporting information.</p>
+          </div>
+          <div>
+            <code class="mono-data">Monospace data: bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code>
+          </div>
+          <div>
+            <p class="caps text-[11px] text-vault-silver tracking-wider">ALL CAPS LABEL - LETTERSPACED +0.05EM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================
+       MOTION SHOWCASE
+       ============================================ -->
+  <section class="py-16 px-8 reveal">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-8">
+        <span class="caps text-[10px] text-vault-teal tracking-wider">Motion Design</span>
+        <h2 class="text-xl font-semibold text-vault-silver-bright mt-2">N4 - Parallax Effects</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Parallax Demo Cards -->
+        <div class="vault-panel-elevated p-6 parallax-slow">
+          <p class="caps text-[10px] text-vault-silver/60 mb-2">Slow Layer</p>
+          <p class="text-vault-silver-bright">Moves at 0.3x scroll speed</p>
+          <p class="text-xs text-vault-silver mt-2">Background elements, decorations</p>
+        </div>
+        <div class="vault-panel-elevated p-6 parallax-medium">
+          <p class="caps text-[10px] text-vault-teal mb-2">Medium Layer</p>
+          <p class="text-vault-silver-bright">Moves at 0.6x scroll speed</p>
+          <p class="text-xs text-vault-silver mt-2">Cards, panels, content blocks</p>
+        </div>
+        <div class="vault-panel-elevated p-6 parallax-fast">
+          <p class="caps text-[10px] text-vault-gold mb-2">Fast Layer</p>
+          <p class="text-vault-silver-bright">Moves at 1x scroll speed</p>
+          <p class="text-xs text-vault-silver mt-2">Foreground elements, CTAs</p>
+        </div>
+      </div>
+
+      <!-- Hover Effects Demo -->
+      <div class="vault-panel-elevated p-6">
+        <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Hover Effects</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button class="btn-primary">Hover for lift + glow</button>
+          <button class="btn-secondary">Hover for border color</button>
+          <div class="vault-card p-4 cursor-pointer">
+            <p class="text-sm text-vault-silver-bright">Card hover - lift + shadow</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staggered Reveal Demo -->
+      <div class="vault-panel-elevated p-6 mt-6">
+        <h4 class="caps text-[11px] text-vault-silver tracking-wider mb-6">Staggered Reveal</h4>
+        <div class="grid grid-cols-4 gap-4 reveal-stagger">
+          <div class="vault-panel p-4 text-center">
+            <p class="text-2xl font-semibold text-vault-teal">1</p>
+          </div>
+          <div class="vault-panel p-4 text-center">
+            <p class="text-2xl font-semibold text-vault-teal">2</p>
+          </div>
+          <div class="vault-panel p-4 text-center">
+            <p class="text-2xl font-semibold text-vault-teal">3</p>
+          </div>
+          <div class="vault-panel p-4 text-center">
+            <p class="text-2xl font-semibold text-vault-teal">4</p>
+          </div>
+        </div>
+        <p class="text-xs text-vault-silver/60 mt-4">Elements reveal with incremental delays as they enter viewport</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-8 border-t border-vault-border">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-vault-teal/20 flex items-center justify-center">
+          <span class="text-vault-teal font-bold text-sm">R</span>
+        </div>
+        <span class="font-semibold text-vault-silver-bright">RadFi Launchpad</span>
+        <span class="text-vault-silver text-sm">by YEN</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span class="text-sm text-vault-silver">Theme: Cyber Vault</span>
+        <span class="text-sm text-vault-silver">DNA: H4-L6-G5-D3-C6-N4</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
